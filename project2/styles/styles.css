@@ -1,7 +1,7 @@
 /*
 filename: Page Styles
 authors: Asha Burdack, Mack Cropman, Aaron Dimovski, Campbell Leishman
-created: 2/04/2025
+created: 10/05/2025
 last modified: 14/04/2025
 description: Styles are applied to all pages
 */
@@ -458,8 +458,8 @@ small {
 	width: 50%;
 }
 
-input[type="text"],
-input[type="email"] {
+.apply-input[type="text"],
+.apply-input[type="email"] {
 	width: 100%;
 	padding: 0.5em;
 	margin: 0.5em 0;
@@ -684,7 +684,7 @@ fieldset {
 
 
 /* About page styling */
-#about-article {
+#about-article, #manage-main {
 	background-color: white;
 	margin: 0 auto;
 	padding: 0;
@@ -867,6 +867,134 @@ table tbody tr:nth-child(11) {
 	border-radius: 2%;
 }
 
+/* Styling for the EOI Management page */
+#manage-main {
+	text-align: center;
+}
+
+#manage-main h2 {
+	font-size: 40px;
+}
+
+#menu-options-section {
+	display: grid;
+	grid-template-columns: 50% 50%;
+	grid-template-rows: 20% 40% 40%;
+	row-gap: 1rem;
+	column-gap: 1rem;
+}
+
+#view-all {
+	grid-column-start: 1;
+	grid-row-start: 1;
+	grid-column-end: 3;
+	padding: auto;
+}
+
+#view-all div {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100%;
+}
+
+#view-all h3 {
+	font-size: 45px;
+	font-weight: 100;
+	color: black;
+	transition: font-weight 0.2s;
+
+	/* margin: auto; */
+}
+
+#view-all:hover {
+	background-color: #c7dec7;
+}
+
+#view-all:hover h3{
+	font-weight: 900;
+}
+
+
+.manage-grid-item {
+	justify-self: stretch;
+	align-self: stretch;
+	height: 6rem;
+	background-color: #d5ead5;
+	border: #074300 5px solid;
+	border-radius: 10px;
+}
+
+.square-cells {
+	height: 20rem;
+}
+
+.square-cells h3 {
+	font-size: 40px;
+	margin: 1rem;
+}
+
+.manage-text-input {
+	width: 90%;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: 30% 70%;
+	grid-template-rows: auto;
+	row-gap: 2rem;
+
+	
+}
+
+.form-grid label, .form-grid input, .form-grid select{
+	font-size: 20px;
+	align-self: center;
+}
+
+.row1 {
+	grid-row-start: 1;
+}
+
+.row2 {
+	grid-row-start: 2	;
+}
+
+.form-grid label {
+	grid-column-start: 1;
+	text-align: right;
+	padding-right: 1rem;
+}
+
+.form-grid input, .form-grid select {
+	grid-column-start: 2;
+	margin-right: 5rem;
+}
+
+#view-by-ref {
+	grid-column-start: 1;
+	grid-row-start: 2;
+}
+
+#search-applicant {
+	grid-column-start: 2;
+	grid-row-start: 2;
+}	
+
+#change-status {
+	grid-column-start: 1;
+	grid-row-start: 3;
+}
+
+#delete-eois {
+	grid-column-start: 2;
+	grid-row-start: 3;
+}
+
+/* #view-all a {
+
+	background-color: red;
+} */
 
 /* Responsiveness for page layout */
 /* LARGE SCREEN */
@@ -900,7 +1028,7 @@ table tbody tr:nth-child(11) {
 		padding-bottom: 1rem;
 	}
 
-	#about-article {
+	#about-article, #manage-main {
 		width: 60%;
 	}
 
@@ -923,7 +1051,7 @@ table tbody tr:nth-child(11) {
 		margin: 0;
 	}
 
-	#about-article {
+	#about-article, #manage-main {
 		width: 90%;
 	}
 

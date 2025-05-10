@@ -39,36 +39,36 @@
 					<legend>Personal Details</legend>
 					<!-- First Name -->
 					<label for="first_name">First Name:</label>
-					<input type="text" id="first_name" name="first_name" pattern="[A-Za-z]{1,20}" maxlength="20"
+					<input class="apply-input" type="text" id="first_name" name="first_name" pattern="[A-Za-z]{1,20}" maxlength="20"
 						required title="Max 20 alphabetic characters">
 					<br><br>
 
 					<!-- Last Name -->
 					<label for="last_name">Last Name:</label>
-					<input type="text" id="last_name" name="last_name" pattern="[A-Za-z]{1,20}" maxlength="20" required
+					<input class="apply-input" type="text" id="last_name" name="last_name" pattern="[A-Za-z]{1,20}" maxlength="20" required
 						title="Max 20 alphabetic characters">
 					<br><br>
 
 					<!-- Date of Birth -->
 					<label for="dob">Date of Birth:</label>
-					<input type="date" id="dob" max="2007-12-31" name="dob" required title="DD-MM-YYYY">
+					<input class="apply-input" type="date" id="dob" max="2007-12-31" name="dob" required title="DD-MM-YYYY">
 					<br><br>
 					<!-- Gender selection radio buttons-->
 					<fieldset id="Gender">
 						<legend>Gender:</legend>
-						<label><input type="radio" name="gender" value="Male" required> Male</label>
-						<label><input type="radio" name="gender" value="Female"> Female</label>
-						<label><input type="radio" name="gender" value="Other"> Other</label>
+						<label><input class="apply-input" type="radio" name="gender" value="Male" required> Male</label>
+						<label><input class="apply-input" type="radio" name="gender" value="Female"> Female</label>
+						<label><input class="apply-input" type="radio" name="gender" value="Other"> Other</label>
 					</fieldset>
 
 					<!-- Phone Number -->
 					<label for="phone">Phone Number:</label>
-					<input type="text" id="phone" name="phone" pattern="[0-9 ]{8,12}" maxlength="12" required
+					<input class="apply-input" type="text" id="phone" name="phone" pattern="[0-9 ]{8,12}" maxlength="12" required
 						title="8 to 12 digits"><br>
 
 					<!-- Email Address -->
 					<label for="email">Email Address:</label>
-					<input type="email" id="email" name="email" required maxlength="50"
+					<input class="apply-input" type="email" id="email" name="email" required maxlength="50"
 						title="must be a valid email address">
 				</fieldset>
 				<br>
@@ -76,7 +76,7 @@
 					<legend>Address</legend>
 					<!-- Street Address -->
 					<label for="street_address">Street Address:</label>
-					<input type="text" id="street_address" name="street_address" maxlength="40" required
+					<input class="apply-input" type="text" id="street_address" name="street_address" maxlength="40" required
 						pattern="^\d+.+[a-zA-z]+$"
 						title="Must be a valid street address. E.g. 123 Main St, 456 Elm Road, etc.">
 
@@ -84,7 +84,7 @@
 
 					<!-- Suburb/Town -->
 					<label for="suburb_town">Suburb/Town:</label>
-					<input type="text" id="suburb_town" name="suburb_town" maxlength="40" pattern="[A-Za-z ]{1,40}"
+					<input class="apply-input" type="text" id="suburb_town" name="suburb_town" maxlength="40" pattern="[A-Za-z ]{1,40}"
 						required title="Max 40 alphabetic characters">
 					<br>
 
@@ -121,7 +121,7 @@
 					<div class="postcode-hint" id="act-hint">ACT postcodes have a range of 0200-0299, 2600-2618, and
 						2900-2920</div>
 					<label for="postcode">Postcode:</label>
-					<input type="text" id="postcode" name="postcode" maxlength="4" required
+					<input class="apply-input" type="text" id="postcode" name="postcode" maxlength="4" required
 						title="4 digits, valid postcode" pattern="^(0[2-9]\d{2}|[1-7]\d{3}|8\d{3}|9\d{3})$">
 					<br>
 
@@ -131,40 +131,40 @@
 				<fieldset id="Skills-group">
 					<legend>Skills:</legend>
 					<label>
-						<input type="checkbox" id="skill1" name="skills[]" value="Excellent problem-solving skills">
+						<input class="apply-input" type="checkbox" id="skill1" name="skills[]" value="Excellent problem-solving skills">
 						Excellent problem-solving skills
 					</label>
 					<br>
 					<label>
-						<input type="checkbox" id="skill2" name="skills[]"
+						<input class="apply-input" type="checkbox" id="skill2" name="skills[]"
 							value="Ability to manage various projects and tasks simultaneously"> Ability to manage
 						various projects and tasks simultaneously
 					</label>
 					<br>
 					<label>
-						<input type="checkbox" id="skill3" name="skills[]"
+						<input class="apply-input" type="checkbox" id="skill3" name="skills[]"
 							value="Strong communication skills, including verbal and written"> Strong communication
 						skills, including verbal and written
 					</label>
 					<br>
 					<label>
-						<input type="checkbox" id="skill4" name="skills[]"
+						<input class="apply-input" type="checkbox" id="skill4" name="skills[]"
 							value="Work proficientlly in a team envirnoment"> Work proficientlly in a team
 						environment
 					</label>
 					<br>
 					<label>
-						<input type="checkbox" id="skill5" name="skills[]" value="Attention to detail"> Attention to
+						<input class="apply-input" type="checkbox" id="skill5" name="skills[]" value="Attention to detail"> Attention to
 						detail
 					</label>
 					<br>
 					<label>
-						<input type="checkbox" id="skill6" name="skills[]" value="Professional organisational skills">
+						<input class="apply-input" type="checkbox" id="skill6" name="skills[]" value="Professional organisational skills">
 						Professional organisational skills
 					</label>
 					<br>
 					<!-- Other skills textarea-->
-					<input type="checkbox" id="other_skills" name="skills[]" value="Other">
+					<input class="apply-input" type="checkbox" id="other_skills" name="skills[]" value="Other">
 					<label for="other_skills">Other skills:</label>
 					<label for="other_skills_text">select to open</label>
 					<textarea id="other_skills_text" name="other_skills_text" rows="4" cols="50"
