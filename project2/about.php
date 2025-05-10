@@ -90,6 +90,8 @@
 								<li>Accessibility / Responsive styling</li>
 								<li>Validation and testing</li>
 								<li>Jira Management</li>
+								<li>SQL Job datatable</li>
+								<li>Dynamic PHP job descriptions</li>
 							</ul>
 						</dd>
 					</dl>
@@ -106,6 +108,8 @@
 								<li>Header and footer</li>
 								<li>Validation and testing</li>
 								<li>Jira Management</li>
+								<li>Web modularisation</li>
+								<li>Manager registration</li>
 							</ul>
 						</dd>
 					</dl>
@@ -121,6 +125,9 @@
 								<li>Accessibility / Responsive styling</li>
 								<li>Validation and testing</li>
 								<li>Jira Management</li>
+								<li>Mangement page</li>
+								<li>CSS styling for Mangement page</li>
+								<li>Dynamic database search</li>
 							</ul>
 						</dd>
 
@@ -137,6 +144,8 @@
 								<li>Accessibility / Responsive styling</li>
 								<li>Validation and testing</li>
 								<li>Jira Management</li>
+								<li>SQL EOI datatable</li>
+								<li>EOI validation and confirmation</li>
 							</ul>
 						</dd>
 
