@@ -165,7 +165,7 @@
 			<div id="individual-info-list">
 
 				<!-- Table of interests -->
-				<table>
+				<table id="about-table">
 					<caption>Here's some extra info about our team!</caption>
 
 					<thead>
