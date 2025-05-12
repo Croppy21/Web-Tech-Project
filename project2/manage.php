@@ -17,6 +17,9 @@
 <body>
 	<?php include 'header.inc'; ?>
 
+	<div id="manage-layout">
+
+	
 	<aside id="manage-aside">
 		<h2>EOI MANAGEMENT OPTIONS</h2>
 		<p id="instructions">Click heading to complete action.</p>
@@ -106,6 +109,8 @@
 		</section>
 	
 	</main>
+
+	</div>
 
 
 
