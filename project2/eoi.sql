@@ -28,7 +28,7 @@ SET time_zone = "+00:00";
 --
 
 DROP Database IF EXISTS `cmaa_db`;
-CREATE Database `cmaa_db`
+CREATE Database `cmaa_db`;
 
 USE `cmaa_db`;
 

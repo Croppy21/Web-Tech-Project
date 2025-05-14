@@ -23,7 +23,7 @@
 			<p id="Instructions">Please fill out the form below to apply for the job position. <br> All fields are
 				required unless otherwise specified.</p>
 
-			<form id="applicationForm" action="https://mercury.swin.edu.au/it000000/formtest.php" method="post">
+			<form id="applicationForm" action="processEOI.php" method="post" novalidate>
 				<fieldset>
 					<!-- Job Reference number -->
 					<legend>Job Details</legend>

@@ -17,85 +17,100 @@
 <body>
 	<?php include 'header.inc'; ?>
 
+	<div id="manage-layout">
+
+	
+	<aside id="manage-aside">
+		<h2>EOI MANAGEMENT OPTIONS</h2>
+		<p id="instructions">Click heading to complete action.</p>
+		
+		<!-- View All form -->
+		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+			<input class="manage-btn" type="submit" value="VIEW ALL">
+		</form>
+		<hr>
+
+		<!-- By Reference Code form -->
+		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+			<input class="manage-btn" type="submit" value="VIEW BY POSITION">
+			<br>
+			<label class="indent" for="reference">REFERENCE CODE&colon;</label>
+			<input type="text" name="reference" placeholder="e.g. ATCM1">
+		</form>
+		<hr>
+
+		<!-- Search for applicant form -->
+		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+			<input class="manage-btn" type="submit" value="SEARCH FOR APPLICANT">
+			<br>
+			<label class="indent" for="fname">FIRSTNAME&colon;</label>
+			<input type="text" name="fname" placeholder="e.g. John">
+			<br>
+			<label class="indent" for="lname">LASTNAME&colon;&nbsp;</label>
+			<input type="text" name="lname" placeholder="e.g. Smith">
+		</form>
+		<hr>
+
+		<!-- Change Status form -->
+		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+			<input class="manage-btn" type="submit" value="CHANGE APPLICATION STATUS">
+			<br>
+			<label class="indent" for="eoi-id">EOI ID&colon;</label>
+			<input type="text" name="eoi-id" placeholder="e.g. 1">
+			<br>
+			<label class="indent" for="new-status">UPDATED STATUS&colon;&nbsp;</label>
+			<select name="new-status" class="manage-text-input">
+				<option value="" disabled selected>-- Please Select --</option>
+				<option value="NEW">New</option>
+				<option value="CURRENT">Current</option>
+				<option value="FINAL">Final</option>
+			</select>
+		</form>
+		<hr>
+
+		<!-- Delete EOIs form -->
+		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+			<input class="manage-btn" type="submit" value="DELETE E.O.I.s BY POSITION">
+			<br>
+			<label class="indent" for="reference">REFEREBCE CODE&colon;</label>
+			<input type="text" name="reference" placeholder="e.g. ATCM1">
+		</form>
+		<hr>
+
+	</aside>
+
+
 	<main id="manage-main">
 		<h2>Manage E.O.I.s</h2>
 		<p>Total EOIs&colon;</p>
 
 		<section id="menu-options-section">
-
-			<a href="" class="manage-grid-item" id="view-all">
-				<div>
-					<h3>LIST ALL</h3>
-				</div>
-			</a>
-
-			<div class="manage-grid-item square-cells" id="view-by-ref">
-				<form action="https://mercury.swin.edu.au/it000000/formtest.php">
-					<h3>List All Applications for a Particular Position</h3>
-
-					<div class="form-grid">
-						<label for="reference" class="row1">Enter Job Reference: </label>
-						<input type="text" class="row1" name="reference" placeholder="e.g. ATCM1" class="manage-text-input">
-					</div>
-
-
-				</form>
-			</div>
-
-			<div class="manage-grid-item square-cells" id="search-applicant">
-				<form action="https://mercury.swin.edu.au/it000000/formtest.php">
-					<h3>Search For An Applicant</h3>
-
-					<div class="form-grid">
-						<label for="fname" class="row1">Firstname: </label>
-						<input type="text" class="row1" name="fname" placeholder="e.g. John" class="manage-text-input">
-
-						<label for="lname" class="row2">Lastname: </label>
-						<input type="text" class="row2" name="lname" placeholder="e.g. Smith" class="manage-text-input">
-					</div>
+			<table id="eoi-table">
+				<tr>
+					<th>EOI ID</th>
+					<th>JOB REFERENCE</th>
+					<th>FIRSTNAME</th>
+					<th>LASTNAME</th>
+					<th>STREET ADDRESS</th>
+					<th>SUBURB</th>
+					<th>STATE</th>
+					<th>POSTCODE</th>
+					<th>EMAIL ADDRESS</th>
+					<th>PHONE NUMBER</th>
+					<th>SKILLS</th>
+					<th>OTHER SKILLS</th>
+					<th>STATUS</th>
+				</tr>
 
 
-				</form>
-			</div>
-
-			<div class="manage-grid-item square-cells" id="change-status">
-				<form action="https://mercury.swin.edu.au/it000000/formtest.php">
-					<h3>Change An Application Status</h3>
-
-					<div class="form-grid">
-						<label for="eoi-id" class="row1">Enter EOI ID: </label>
-						<input type="text" class="row1" name="eoi-id" placeholder="e.g. 1" class="manage-text-input">
-
-						<label for="new-status" class="row2">Updated Status: </label>
-						<select name="new-status" class="manage-text-input">
-							<option value="" disabled selected>-- Please Select --</option>
-							<option value="NEW">New</option>
-							<option value="CURRENT">Current</option>
-							<option value="FINAL">Final</option>
-
-						</select>
-					</div>
-
-
-				</form>
-			</div>
-
-			<div class="manage-grid-item square-cells" id="delete-eois">
-				<form action="https://mercury.swin.edu.au/it000000/formtest.php">
-					<h3>Delete All EOIs For Job Reference</h3>
-
-					<div class="form-grid">
-						<label for="reference" class="row1">Enter Job Reference: </label>
-						<input type="text" class="row1" name="reference" placeholder="e.g. ATCM1" class="manage-text-input">
-					</div>
-
-
-				</form>
-			</div>
+			</table>
+			
 
 		</section>
 	
 	</main>
+
+	</div>
 
 
 
