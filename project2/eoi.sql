@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 08, 2025 at 05:41 AM
+-- Generation Time: May 14, 2025 at 12:44 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -27,14 +27,37 @@ SET time_zone = "+00:00";
 -- Table structure for table `eoi`
 --
 
-DROP Database IF EXISTS `cmaa_db`;
-CREATE Database `cmaa_db`;
-
-USE `cmaa_db`;
-
 CREATE TABLE `eoi` (
-  `EOInumber` int(11) NOT NULL
+  `EOInumber` int(11) NOT NULL,
+  `job_ref` varchar(20) NOT NULL,
+  `first_name` varchar(50) NOT NULL,
+  `last_name` varchar(50) NOT NULL,
+  `dob` date NOT NULL,
+  `street_address` varchar(100) NOT NULL,
+  `suburb_town` varchar(50) NOT NULL,
+  `state` varchar(3) NOT NULL,
+  `postcode` varchar(4) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `phone` varchar(15) NOT NULL,
+  `skill1` varchar(50) DEFAULT NULL,
+  `skill2` varchar(50) DEFAULT NULL,
+  `skill3` varchar(50) DEFAULT NULL,
+  `skill4` varchar(50) DEFAULT NULL,
+  `skill5` varchar(50) DEFAULT NULL,
+  `skill6` varchar(50) DEFAULT NULL,
+  `other_skills` text DEFAULT NULL,
+  `status` enum('New','Current','Final') DEFAULT 'New',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `eoi`
+--
+
+INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `street_address`, `suburb_town`, `state`, `postcode`, `email`, `phone`, `skill1`, `skill2`, `skill3`, `skill4`, `skill5`, `skill6`, `other_skills`, `status`, `created_at`) VALUES
+(1, 'ATCM1', 'mack', 'cropman', '2007-12-27', '12 noel Street', 'Brighton East', 'VIC', '3187', 'cropmanmack@gmail.com', '0423290996', 'Excellent problem-solving skills', 'Work proficientlly in a team envirnoment', 'Other', '', '', '', 'This is a test.', 'New', '2025-05-14 05:20:01'),
+(2, 'ATCM1', 'Jane', 'Smith', '2007-12-27', 'Unit 1, 2 oak street', 'Brighton East', 'VIC', '3187', 'JSMith@gmail.com', '0412345678', 'Attention to detail', 'Professional organisational skills', 'Other', '', '', '', 'This is a test.', 'New', '2025-05-14 05:20:42'),
+(3, 'ATCM2', 'Charles', 'Croissant', '2003-12-03', 'Flat 4, Palm Road', 'Brighton East', 'VIC', '3187', 'CCroissant@gmail.com', '0498749668', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Strong communication skills, including verbal and ', 'Work proficientlly in a team envirnoment', 'Attention to detail', 'Professional organisational skills', 'ANother test', 'New', '2025-05-14 05:21:14');
 
 --
 -- Indexes for dumped tables
@@ -54,7 +77,7 @@ ALTER TABLE `eoi`
 -- AUTO_INCREMENT for table `eoi`
 --
 ALTER TABLE `eoi`
-  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
