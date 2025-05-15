@@ -635,8 +635,7 @@ fieldset {
 
 /* This id section uses Week 05: Lab exercise as a reference: https://swinburne.instructure.com/courses/64638/pages/week-05-lab-exercise-2-percent-change-the-layout-of-the-html-with-css?module_item_id=4971090*/
 /* Additional job listings styles */
-#network_admin,
-#software_dev {
+.jobs {
 	border: 8px double rgb(60, 179, 76);
 	border-radius: 10px;
 	margin: 1em;
