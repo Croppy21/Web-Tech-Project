@@ -25,22 +25,24 @@
 		<p id="instructions">Click heading to complete action.</p>
 		
 		<!-- View All form -->
-		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+		<form method="POST" action="manage-process.php">
 			<input class="manage-btn" type="submit" value="VIEW ALL">
+			<input type="hidden" name="request" value="view-all">
 		</form>
 		<hr>
 
 		<!-- By Reference Code form -->
-		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+		<form method="POST" action="manage-process.php">
 			<input class="manage-btn" type="submit" value="VIEW BY POSITION">
 			<br>
 			<label class="indent" for="reference">REFERENCE CODE&colon;</label>
 			<input type="text" name="reference" placeholder="e.g. ATCM1">
+			<input type="hidden" name="request" value="view-by-position">
 		</form>
 		<hr>
 
 		<!-- Search for applicant form -->
-		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+		<form method="POST" action="manage-process.php">
 			<input class="manage-btn" type="submit" value="SEARCH FOR APPLICANT">
 			<br>
 			<label class="indent" for="fname">FIRSTNAME&colon;</label>
@@ -48,11 +50,12 @@
 			<br>
 			<label class="indent" for="lname">LASTNAME&colon;&nbsp;</label>
 			<input type="text" name="lname" placeholder="e.g. Smith">
+			<input type="hidden" name="request" value="search-applicant">
 		</form>
 		<hr>
 
 		<!-- Change Status form -->
-		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+		<form method="POST" action="manage-process.php">
 			<input class="manage-btn" type="submit" value="CHANGE APPLICATION STATUS">
 			<br>
 			<label class="indent" for="eoi-id">EOI ID&colon;</label>
@@ -65,15 +68,17 @@
 				<option value="CURRENT">Current</option>
 				<option value="FINAL">Final</option>
 			</select>
+			<input type="hidden" name="request" value="change-status">
 		</form>
 		<hr>
 
 		<!-- Delete EOIs form -->
-		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
+		<form method="POST" action="manage-process.php">
 			<input class="manage-btn" type="submit" value="DELETE E.O.I.s BY POSITION">
 			<br>
 			<label class="indent" for="reference">REFERENCE CODE&colon;</label>
 			<input type="text" name="reference" placeholder="e.g. ATCM1">
+			<input type="hidden" name="request" value="delete">
 		</form>
 		<hr>
 
