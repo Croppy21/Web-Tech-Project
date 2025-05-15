@@ -15,6 +15,12 @@
 </head>
 
 <body>
+	<?php
+		session_start();
+	?>
+
+
+
 	<?php include 'header.inc'; ?>
 
 	<div id="manage-layout">
@@ -25,24 +31,24 @@
 		<p id="instructions">Click heading to complete action.</p>
 		
 		<!-- View All form -->
-		<form method="POST" action="manage-process.php">
+		<form method="POST" action="manage.php">
 			<input class="manage-btn" type="submit" value="VIEW ALL">
 			<input type="hidden" name="request" value="view-all">
 		</form>
 		<hr>
 
 		<!-- By Reference Code form -->
-		<form method="POST" action="manage-process.php">
+		<form method="POST" action="manage.php">
 			<input class="manage-btn" type="submit" value="VIEW BY POSITION">
 			<br>
-			<label class="indent" for="reference">REFERENCE CODE&colon;</label>
-			<input type="text" name="reference" placeholder="e.g. ATCM1">
+			<label class="indent" for="view-reference">REFERENCE CODE&colon;</label>
+			<input type="text" name="view-reference" placeholder="e.g. ATCM1">
 			<input type="hidden" name="request" value="view-by-position">
 		</form>
 		<hr>
 
 		<!-- Search for applicant form -->
-		<form method="POST" action="manage-process.php">
+		<form method="POST" action="manage.php">
 			<input class="manage-btn" type="submit" value="SEARCH FOR APPLICANT">
 			<br>
 			<label class="indent" for="fname">FIRSTNAME&colon;</label>
@@ -55,7 +61,7 @@
 		<hr>
 
 		<!-- Change Status form -->
-		<form method="POST" action="manage-process.php">
+		<form method="POST" action="manage.php">
 			<input class="manage-btn" type="submit" value="CHANGE APPLICATION STATUS">
 			<br>
 			<label class="indent" for="eoi-id">EOI ID&colon;</label>
@@ -64,20 +70,20 @@
 			<label class="indent" for="new-status">UPDATED STATUS&colon;&nbsp;</label>
 			<select name="new-status" class="manage-text-input">
 				<option value="" disabled selected>-- Please Select --</option>
-				<option value="NEW">New</option>
-				<option value="CURRENT">Current</option>
-				<option value="FINAL">Final</option>
+				<option value="New">New</option>
+				<option value="Current">Current</option>
+				<option value="Final">Final</option>
 			</select>
 			<input type="hidden" name="request" value="change-status">
 		</form>
 		<hr>
 
 		<!-- Delete EOIs form -->
-		<form method="POST" action="manage-process.php">
+		<form method="POST" action="manage.php">
 			<input class="manage-btn" type="submit" value="DELETE E.O.I.s BY POSITION">
 			<br>
-			<label class="indent" for="reference">REFERENCE CODE&colon;</label>
-			<input type="text" name="reference" placeholder="e.g. ATCM1">
+			<label class="indent" for="del-reference">REFERENCE CODE&colon;</label>
+			<input type="text" name="del-reference" placeholder="e.g. ATCM1">
 			<input type="hidden" name="request" value="delete">
 		</form>
 		<hr>
@@ -87,7 +93,6 @@
 
 	<main id="manage-main">
 		<h2>Manage E.O.I.s</h2>
-		<p>Total EOIs&colon;</p>
 
 		<section id="menu-options-section">
 			<table id="eoi-table">
@@ -97,6 +102,7 @@
 					<th>FIRSTNAME</th>
 					<th>LASTNAME</th>
 					<th>D.O.B.</th>
+					<th>GENDER</th>
 					<th>STREET ADDRESS</th>
 					<th>SUBURB</th>
 					<th>STATE</th>
@@ -117,7 +123,75 @@
 					require_once "settings.php";
 					$dbconn = @mysqli_connect($host, $user, $pwd, $sql_db);
 					if ($dbconn) {
-						$query = "SELECT * FROM eoi";	
+						$error = TRUE;
+
+						$query = "SELECT * FROM eoi";
+						if (isset($_POST['request'])) {
+
+							switch ($_POST['request']) {
+								case "view-all":
+									$error = FALSE;
+									break;
+
+								case "view-by-position":
+									if (isValidInput($_POST['view-reference'])) {
+										$reference = mysqli_real_escape_string($dbconn, $_POST['view-reference']);
+										$query = "SELECT * FROM eoi WHERE job_ref = '$reference'";
+										$error = FALSE;
+									}
+									break;
+
+								case "search-applicant":
+									if (isValidInput($_POST['fname']) or isValidInput($_POST['lname']))  {
+										echo isValidInput($_POST['fname']) ? "FNAME SET" : "";
+										echo isValidInput($_POST['lname']) ? "LNAME SET" : "";
+										$fname = (isValidInput($_POST['fname'])) ? mysqli_real_escape_string($dbconn, $_POST['fname']) : NULL;
+										$lname = (isValidInput($_POST['lname'])) ? mysqli_real_escape_string($dbconn, $_POST['lname']) : NULL;
+										
+										$fname_query = $fname ? "first_name = '$fname'" : NULL;
+										$lname_query = $lname ? "last_name = '$lname'" : NULL;
+
+										if ($fname_query and $lname_query) {
+											$query = "SELECT * FROM eoi WHERE $fname_query AND $lname_query";
+										} else {
+											$query = "SELECT * FROM eoi WHERE $fname_query $lname_query";
+										}
+										$error = FALSE;
+									}
+									break;
+
+								case "change-status":
+									if (isValidInput($_POST['eoi-id']) and isValidInput($_POST['new-status'])) {
+										$eoi_id = mysqli_real_escape_string($dbconn, $_POST['eoi-id']);
+										$new_status = mysqli_real_escape_string($dbconn, $_POST['new-status']);
+										if (!(in_array($new_status, ["New", "Current", "Final"]))) {
+											break;
+										}
+
+										$query = "UPDATE eoi SET status = '$new_status' WHERE EOInumber = '$eoi_id'";
+										$result = mysqli_query($dbconn, $query);
+										$query = "SELECT * FROM eoi";
+										$error = FALSE;
+									}
+									break;
+
+								case "delete":
+									if (isValidInput($_POST['del-reference'])) {
+										$reference = mysqli_real_escape_string($dbconn, $_POST['del-reference']);
+										$query = "DELETE FROM eoi WHERE job_ref = '$reference'";
+										$result = mysqli_query($dbconn, $query);
+										$query = "SELECT * FROM eoi";
+										$error = FALSE;
+									}
+
+									break;
+									
+								default:
+									// Invalid reference
+									break;
+							}
+						}
+							
 						$result = mysqli_query($dbconn, $query);
 						if ($result) {
 							if (mysqli_num_rows($result) > 0) {
@@ -128,6 +202,7 @@
 									echo "<td>" . $row['first_name'] . "</td>";
 									echo "<td>" . $row['last_name'] . "</td>";
 									echo "<td>" . $row['dob'] . "</td>";
+									echo "<td>" . $row['gender'] . "</td>";
 									echo "<td>" . $row['street_address'] . "</td>";
 									echo "<td>" . $row['suburb_town'] . "</td>";
 									echo "<td>" . $row['state'] . "</td>";
@@ -146,12 +221,31 @@
 									echo "</tr>";
 								}
 							} else {
-								echo "<tr><td colspan='5'>No cars found</td></tr>";
+								echo "<tr><td colspan='21'>No entries found, try another option.</td></tr>";
 							}
 							mysqli_close($dbconn);
 						} 
 					} else {
 						echo "<p>Unable to connect to DB</p>";
+					}
+
+					// Delete all stored $_POST variables
+					$_POST = array();
+
+					function isValidInput($input) {
+						if (isset($input)) {
+							if (is_string($input)) {
+								if ($input != "") {
+									return TRUE;
+								} else {
+									return FALSE;
+								}
+							} else {
+								return TRUE;
+							}
+						} else {
+							return FALSE;
+						}
 					}
 
 				?>

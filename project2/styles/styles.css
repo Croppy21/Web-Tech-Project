@@ -869,7 +869,6 @@ table#about-table tbody tr:nth-child(11) {
 /* Styling for the EOI Management page */
 #manage-main {
 	text-align: center;
-	/* background-color: red; */
 	min-height: 80vh;
 	grid-column-start: 2;
 
@@ -884,7 +883,6 @@ table#about-table tbody tr:nth-child(11) {
 
 #manage-aside {
 	background-color: #eeeeee;
-	/* margin: 1.5rem 3rem; */
 	margin-top: -0.5rem;
 	float: left;
 	padding: 0 1rem;
@@ -919,7 +917,7 @@ table#about-table tbody tr:nth-child(11) {
 
 #menu-options-section {
 	width: 100%;
-	height: 100vh;
+	max-height: 100vh;
 	overflow-x: auto;
 }
 
