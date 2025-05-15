@@ -72,7 +72,7 @@
 		<form method="POST" action="https://mercury.swin.edu.au/it000000/formtest.php">
 			<input class="manage-btn" type="submit" value="DELETE E.O.I.s BY POSITION">
 			<br>
-			<label class="indent" for="reference">REFEREBCE CODE&colon;</label>
+			<label class="indent" for="reference">REFERENCE CODE&colon;</label>
 			<input type="text" name="reference" placeholder="e.g. ATCM1">
 		</form>
 		<hr>
