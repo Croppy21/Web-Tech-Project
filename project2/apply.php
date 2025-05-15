@@ -39,20 +39,22 @@
 					<legend>Personal Details</legend>
 					<!-- First Name -->
 					<label for="first_name">First Name:</label>
-					<input class="apply-input" type="text" id="first_name" name="first_name" pattern="[A-Za-z]{1,20}" maxlength="20"
-						required title="Max 20 alphabetic characters">
+					<input class="apply-input" type="text" id="first_name" name="first_name"
+						pattern="[A-Za-z\s'-]{1,20}" maxlength="20" required title="Max 20 alphabetic characters">
 					<br><br>
 
 					<!-- Last Name -->
 					<label for="last_name">Last Name:</label>
-					<input class="apply-input" type="text" id="last_name" name="last_name" pattern="[A-Za-z]{1,20}" maxlength="20" required
-						title="Max 20 alphabetic characters">
+					<input class="apply-input" type="text" id="last_name" name="last_name" pattern="[A-Za-z\s'-]{1,20}"
+						maxlength="20" required title="Max 20 alphabetic characters">
 					<br><br>
 
 					<!-- Date of Birth -->
 					<label for="dob">Date of Birth:</label>
-					<input class="apply-input" type="date" id="dob" max="2007-12-31" name="dob" required title="DD-MM-YYYY">
+					<input class="apply-input" type="date" id="dob" max="2007-12-31" name="dob" required
+						title="YYY-MM-DD">
 					<br><br>
+
 					<!-- Gender selection radio buttons-->
 					<fieldset id="Gender">
 						<legend>Gender:</legend>
@@ -63,8 +65,10 @@
 
 					<!-- Phone Number -->
 					<label for="phone">Phone Number:</label>
-					<input class="apply-input" type="text" id="phone" name="phone" pattern="[0-9 ]{8,12}" maxlength="12" required
-						title="8 to 12 digits"><br>
+					<input class="apply-input" type="tel" id="phone" name="phone"
+						pattern="^(02|03|04|07|08)[ ]?\d{4}[ ]?\d{4}$" maxlength="13" required
+						title="Enter a valid 10-digit Australian phone number with optional spaces (e.g. 04 1234 5678)"><br>
+
 
 					<!-- Email Address -->
 					<label for="email">Email Address:</label>
@@ -76,16 +80,18 @@
 					<legend>Address</legend>
 					<!-- Street Address -->
 					<label for="street_address">Street Address:</label>
-					<input class="apply-input" type="text" id="street_address" name="street_address" maxlength="40" required
-						pattern="^\d+.+[a-zA-z]+$"
-						title="Must be a valid street address. E.g. 123 Main St, 456 Elm Road, etc.">
+					<input class="apply-input" type="text" id="street_address" name="street_address" maxlength="40"
+						required pattern="^(Unit\s?\d{1,4}|Flat\s?\d{1,4})?\s?[\d\w\s,]+$"
+						title="Must be a valid street address, such as Unit 1, 123 Main St or Flat 5/456 Elm Rd">
+					<br>
+
 
 					<br>
 
 					<!-- Suburb/Town -->
 					<label for="suburb_town">Suburb/Town:</label>
-					<input class="apply-input" type="text" id="suburb_town" name="suburb_town" maxlength="40" pattern="[A-Za-z ]{1,40}"
-						required title="Max 40 alphabetic characters">
+					<input class="apply-input" type="text" id="suburb_town" name="suburb_town" maxlength="40"
+						pattern="[A-Za-z ]{1,40}" required title="Max 40 alphabetic characters">
 					<br>
 
 					<!-- State selection dropdown -->
@@ -131,7 +137,8 @@
 				<fieldset id="Skills-group">
 					<legend>Skills:</legend>
 					<label>
-						<input class="apply-input" type="checkbox" id="skill1" name="skills[]" value="Excellent problem-solving skills">
+						<input class="apply-input" type="checkbox" id="skill1" name="skills[]"
+							value="Excellent problem-solving skills">
 						Excellent problem-solving skills
 					</label>
 					<br>
@@ -154,12 +161,14 @@
 					</label>
 					<br>
 					<label>
-						<input class="apply-input" type="checkbox" id="skill5" name="skills[]" value="Attention to detail"> Attention to
+						<input class="apply-input" type="checkbox" id="skill5" name="skills[]"
+							value="Attention to detail"> Attention to
 						detail
 					</label>
 					<br>
 					<label>
-						<input class="apply-input" type="checkbox" id="skill6" name="skills[]" value="Professional organisational skills">
+						<input class="apply-input" type="checkbox" id="skill6" name="skills[]"
+							value="Professional organisational skills">
 						Professional organisational skills
 					</label>
 					<br>

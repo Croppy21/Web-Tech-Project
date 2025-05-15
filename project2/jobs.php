@@ -37,6 +37,7 @@
 
 			<!--Job Position 1: Network Administrator-->
 			<div id="job_positions">
+            
 <?php
     require_once "settings.php";
         
@@ -48,7 +49,7 @@
 
         if ($result && mysqli_num_rows($result) > 0) {
             while ($row = mysqli_fetch_assoc($result)) {
-                echo '<section id="' . htmlspecialchars($row['section_id']) . '">';
+                echo '<section id="jobs">';
                 echo "<h2>" . htmlspecialchars($row['title']) . "</h2>";
                 echo "<h3> ATCM" . htmlspecialchars($row['job_ref_no']) . "</h3>";
                 echo "<h3>" . htmlspecialchars($row['company']) . "</h3>";
