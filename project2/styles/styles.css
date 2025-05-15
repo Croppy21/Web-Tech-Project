@@ -900,7 +900,7 @@ table#about-table tbody tr:nth-child(11) {
 
 #manage-layout {
 	display: grid;
-	grid-template-columns: 20% 80%;
+	grid-template-columns: 25% 75%;
 	grid-template-rows: 100%;
 	margin: 0;
 	padding: 0;
@@ -917,8 +917,23 @@ table#about-table tbody tr:nth-child(11) {
 	font-style: italic;
 }
 
+#menu-options-section {
+	width: 100%;
+	height: 100vh;
+	overflow-x: auto;
+}
+
 #eoi-table {
 	width: 100%;
+}
+
+#eoi-table tr:nth-child(2n) {
+	background-color: #eeeeee;
+}
+
+.eoi-id {
+	font-weight: bold;
+	font-size: 20px;
 }
 
 #eoi-table th {

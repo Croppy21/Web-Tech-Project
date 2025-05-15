@@ -91,16 +91,65 @@
 					<th>JOB REFERENCE</th>
 					<th>FIRSTNAME</th>
 					<th>LASTNAME</th>
+					<th>D.O.B.</th>
 					<th>STREET ADDRESS</th>
 					<th>SUBURB</th>
 					<th>STATE</th>
 					<th>POSTCODE</th>
 					<th>EMAIL ADDRESS</th>
 					<th>PHONE NUMBER</th>
-					<th>SKILLS</th>
+					<th>SKILL 1</th>
+					<th>SKILL 2</th>
+					<th>SKILL 3</th>
+					<th>SKILL 4</th>
+					<th>SKILL 5</th>
+					<th>SKILL 6</th>
 					<th>OTHER SKILLS</th>
 					<th>STATUS</th>
+					<th>CREATED AT</th>
 				</tr>
+				<?php
+					require_once "settings.php";
+					$dbconn = @mysqli_connect($host, $user, $pwd, $sql_db);
+					if ($dbconn) {
+						$query = "SELECT * FROM eoi";	
+						$result = mysqli_query($dbconn, $query);
+						if ($result) {
+							if (mysqli_num_rows($result) > 0) {
+								while ($row = mysqli_fetch_assoc($result)) {
+									echo "<tr>";
+									echo "<td class='eoi-id'>" . $row['EOInumber'] . "</td>";
+									echo "<td>" . $row['job_ref'] . "</td>";
+									echo "<td>" . $row['first_name'] . "</td>";
+									echo "<td>" . $row['last_name'] . "</td>";
+									echo "<td>" . $row['dob'] . "</td>";
+									echo "<td>" . $row['street_address'] . "</td>";
+									echo "<td>" . $row['suburb_town'] . "</td>";
+									echo "<td>" . $row['state'] . "</td>";
+									echo "<td>" . $row['postcode'] . "</td>";
+									echo "<td>" . $row['email'] . "</td>";
+									echo "<td>" . $row['phone'] . "</td>";
+									echo "<td>" . $row['skill1'] . "</td>";
+									echo "<td>" . $row['skill2'] . "</td>";
+									echo "<td>" . $row['skill3'] . "</td>";
+									echo "<td>" . $row['skill4'] . "</td>";
+									echo "<td>" . $row['skill5'] . "</td>";
+									echo "<td>" . $row['skill6'] . "</td>";
+									echo "<td>" . $row['other_skills'] . "</td>";
+									echo "<td>" . $row['status'] . "</td>";
+									echo "<td>" . $row['created_at'] . "</td>";
+									echo "</tr>";
+								}
+							} else {
+								echo "<tr><td colspan='5'>No cars found</td></tr>";
+							}
+							mysqli_close($dbconn);
+						} 
+					} else {
+						echo "<p>Unable to connect to DB</p>";
+					}
+
+				?>
 
 
 			</table>
