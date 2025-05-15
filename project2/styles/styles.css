@@ -1043,3 +1043,32 @@ table#about-table tbody tr:nth-child(11) {
 	}
 
 }
+
+
+/* for processEOI.php*/
+.error {
+	margin-left: 15%;
+    color: red;
+    font-weight: bold;
+}
+
+#backButtonEOI {
+	margin-left: 15%;
+	background-color: none;
+	border: none;
+	border-radius: 20px;
+	color: black;
+	padding: 7.5px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 16px;
+	margin: 4px 2px;
+	cursor: pointer;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+}
+
