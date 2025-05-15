@@ -36,7 +36,10 @@
 			</aside>
 
 			<!--Job Position 1: Network Administrator-->
-			<div id="job_positions">
+            <!--Hyperlink to resource for reference, https://www.linkedin.com/jobs/view/4187493257?trk=li_appcast_Global_careers_jobsgtm_a26fdb21-e6c8-4e30-ac01-94f999ffd388_job-dist&utm_medium=jobdist&mcid=6810586802156523523&utm_source=appcast&ePP=CwEAAAGV2WVT73GJbpFzAVikb1o6028yo9kpqiCAcfUzzf9HBWhQiCYjCQi-myZRffvvyzPoCgUoln-wSvmjUiqmKHB59_BlHa63FUPw5A&ccuid=60879276924-->
+			<!--Job Position 2: Software Developer-->
+            <!--Hyperlink to resource for reference, https://www.linkedin.com/jobs/view/4187179429?trk=li_appcast_Global_careers_jobsgtm_fa4659c3-0501-447d-878b-e79b6bc5b4d0_job-dist&utm_medium=jobdist&mcid=6810586802156523522&utm_source=appcast&ePP=CwEAAAGV2WCLbjXDzSObNRuCVqBm6f4lUgGy34gLmQQJl2hSgo99F0-Ad_VgRbEbW2rMq8jvkrQk4W9f1l5hXe0GDSOZ7qHKZM79aO9nLg&ccuid=60907199002&original_referer=https%3A%2F%2Fclick.appcast.io%2F-->
+                <div id="job_positions">
             
 <?php
     require_once "settings.php";
