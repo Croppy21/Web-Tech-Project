@@ -35,6 +35,21 @@
 		<input type="submit" value="Sign In">
 		</form>
 
+		<?php
+			if(isset($_SESSION['errors'])) {
+				$errors = $_SESSION['errors'];
+				if (count($errors) > 0) {
+					echo "<ul>";
+					$index = count($errors);
+					while ($index > 0){
+						echo "<li>" . $errors[$index - 1] . "</li>";
+						$index = $index - 1;
+					}
+					echo "</ul>";
+				}
+			}
+		?>
+
 		<h3>Don't have an account? <a hreflang="en" target="_self" title="To management registration page" href="register.php">Register here</a></h3>
 	</main>
     <?php include 'footer.inc'; ?>
