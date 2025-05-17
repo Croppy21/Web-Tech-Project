@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 15, 2025 at 06:00 AM
+-- Generation Time: May 17, 2025 at 08:42 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -86,7 +86,27 @@ CREATE TABLE `jobs` (
 
 INSERT INTO `jobs` (`title`, `job_ref_no`, `company`, `location`, `salary`, `description`, `responsibilities`, `qualifications`, `skills`) VALUES
 ('Network Adminstrator', 1, 'AusTech Computing and Manufacturing', 'On Site', '90k-100k yearly est.', 'A Network Administator positon involves the configuration and handling of operational systems with various network infrastructure. This role is responsible for managing on-premise tasks and contributing to a secure online enviroment. The Network Adminsitrator will also be in commuincation with various other positions or teams and lead collaboration in various technolgoical infrastcture projects. You will report to the IT Operations Manager.', 'Network Management; Security Responsibilites; Maintaing Cloud infrastcture; Documentation; Troubleshooting', '5+ Years of experience in system adminsitrations fields with expertise in network infrastutrue and cloud services; Proficient in Windows Sever enviroments; Strong knowledge of virtualization technologies (Hyper-V); Experience with cloud platforms (AWS); Networking knowledge (TCP/IP, DNS, DHCP, VPN, VLANs, firewalls); Experience in scripting languages (e.g., PowerShell, Bash); Knowledge of IT security standards and best practices (e.g., firewalls, intrusion detection encryption)', 'Excellent problem-solving skills; Ability to manage various projects and tasks simultaneously; Strong communication skills, including verbal and written; Work proficientlly in a team enviroment; Attention to detail; Professional organisational skills'),
-('Senior Full-Stack Software Developer\r\n', 2, 'AusTech Computing and Manufacturing', 'On Site or Remote', '80k-100k yearly', 'As a Software Developer, you will manage the frontend and backend DANA framework which is our enviroment for our AusTech platform. In your role you will work closely with our Project Manager and a myriad of other development teams to create intuitive and engaing UI, as well as developing high-performance backend solutions. You will report to the Technical Lead on your project progress.', 'Design and implement user-friendly web interfaces;Ensure the technical feasibility of UI designs, optimizing the user experience across different devices and browsers;Work with databases (MySQL) to design efficient and scalable data models;Work with the development team and product manager on a daily basis to develop first-class product solutions;Communicate effectively with the product manager and other stakeholders to understand business requirements and translate them into technical solutions (and vice versa);Participate in code reviews, pair programming, and team meetings to share knowledge and best practices;Think critically to address complex problems, proposing innovative and practical solutions;Contribute to brainstorming sessions and provide technical insights into design discussions;Write clean, well-documented, and maintainable code with a focus on security, scalability, and performance', '5+ years of experience as a full stack developer;Strong experience managing Linux servers;Strong knowledge of frontend technologies (e.g., Angular);Proficiency in back-end frameworks (e.g., Node);Proficiency using database technologies (e.g., MySQL);Solid understanding of version control (Git);Experience with data security and privacy safeguards', 'Excellent problem-solving and communication skills, with an ability to articulate complex technical concepts to non-technical stakeholders;Experience with data security and privacy safeguards;Experience with containerization (e.g., Docker);Experience implementing DevOps practices;Experience with automated testing frameworks;Experience with CI/CD pipelines;Experience developing within the Angular and Node frameworks');
+('Senior Full-Stack Software Developer\r\n', 2, 'AusTech Computing and Manufacturing', 'On Site or Remote', '80k-100k yearly', 'As a Software Developer, you will manage the frontend and backend DANA framework which is our enviroment for our AusTech platform. In your role you will work closely with our Project Manager and a myriad of other development teams to create intuitive and engaing UI, as well as developing high-performance backend solutions. You will report to the Technical Lead on your project progress.', 'Design and implement user-friendly web interfaces;Ensure the technical feasibility of UI designs, optimizing the user experience across different devices and browsers;Work with databases (MySQL) to design efficient and scalable data models;Work with the development team and product manager on a daily basis to develop first-class product solutions;Communicate effectively with the product manager and other stakeholders to understand business requirements and translate them into technical solutions (and vice versa);Participate in code reviews, pair programming, and team meetings to share knowledge and best practices;Think critically to address complex problems, proposing innovative and practical solutions;Contribute to brainstorming sessions and provide technical insights into design discussions;Write clean, well-documented, and maintainable code with a focus on security, scalability, and performance', '5+ years of experience as a full stack developer;Strong experience managing Linux servers;Strong knowledge of frontend technologies (e.g., Angular);Proficiency in back-end frameworks (e.g., Node);Proficiency using database technologies (e.g., MySQL);Solid understanding of version control (Git);Experience with data security and privacy safeguards', 'Excellent problem-solving and communication skills, with an ability to articulate complex technical concepts to non-technical stakeholders;Experience with data security and privacy safeguards;Experience with containerization (e.g., Docker);Experience implementing DevOps practices;Experience with automated testing frameworks;Experience with CI/CD pipelines;Experience developing within the Angular and Node frameworks'),
+('Test', 3, 'Test', 'Test', '2345', 'Test', 'Test;Test;Test', 'Test;Test;Test;Test', 'Test;Test;Test;Test;Test;Test;Test');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `managers`
+--
+
+CREATE TABLE `managers` (
+  `username` varchar(50) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `password` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `managers`
+--
+
+INSERT INTO `managers` (`username`, `email`, `password`) VALUES
+('testmanager', 'testmanager@testing.com', 'securepassword');
 
 --
 -- Indexes for dumped tables
@@ -103,6 +123,12 @@ ALTER TABLE `eoi`
 --
 ALTER TABLE `jobs`
   ADD PRIMARY KEY (`job_ref_no`);
+
+--
+-- Indexes for table `managers`
+--
+ALTER TABLE `managers`
+  ADD PRIMARY KEY (`username`);
 
 --
 -- AUTO_INCREMENT for dumped tables
