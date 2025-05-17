@@ -1070,3 +1070,15 @@ table#about-table tbody tr:nth-child(11) {
     font-weight: bold;
 }
 
+/* Login and signup page styling */
+#main_logsign {
+	background-color: #fff;
+	margin: 3%;
+	padding: 1em;
+	border: 2px solid green;
+	border-radius: 10px;
+}
+
+#main_logsign label{
+	font-weight: 400;
+}

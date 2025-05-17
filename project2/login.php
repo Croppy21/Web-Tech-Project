@@ -1,3 +1,9 @@
+<?php
+    session_start();
+    include 'settings.php';
+
+    $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,5 +22,20 @@
 
 <body>
     <?php include 'header.inc'; ?>
+	<main id="main_logsign">
+		<h2>Management Login</h2>
+		<h3>Please login to acess ATCM management</h3>
+		<form action="process_login.php" method="post">
+		<label for="username">Username:</label>
+		<input type="text" id="username" name="username" required>
+		<br>
+		<label for="password">Password:</label>
+		<input type="text" id="password" name="password" required>
+		<br>
+		<input type="submit" value="Sign In">
+		</form>
+
+		<h3>Don't have an account? <a hreflang="en" target="_self" title="To management registration page" href="register.php">Register here</a></h3>
+	</main>
     <?php include 'footer.inc'; ?>
 </body>

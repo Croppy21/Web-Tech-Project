@@ -16,5 +16,32 @@
 
 <body>
     <?php include 'header.inc'; ?>
+	<main id="main_logsign">
+		<h2>Management Registration</h2>
+		<h3>Register for an ATCM management account</h3>
+		<form action="process_registration.php" method="post">
+		<label for="username">Username:</label>
+		<input type="text" id="username" name="username" required>
+		<br>
+		<label for="email">Company email:</label>
+		<input type="text" id="email" name="email" required>
+		<br>
+		<label for="password">Secure password:</label>
+		<!-- <section id="pass_reqs">
+			<h4>Requires:</h4>
+			<ul>
+				<li>At least 6 characters</li>
+				<li>At least 1 number</li>
+				<li>At least 1 uppercase letter</li>
+				<li>At least 1 lowercase letter</li>
+			</ul>
+		</section> -->
+		<input type="text" id="password" name="password" required>
+		<br>
+		<input type="submit" value="Register">
+		</form>
+
+		<h3>Already have an account? <a hreflang="en" target="_self" title="To management login page" href="login.php">Login page</a></h3>
+	</main>
     <?php include 'footer.inc'; ?>
 </body>
