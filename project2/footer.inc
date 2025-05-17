@@ -9,6 +9,6 @@
     <p>Link to GitHub: <a hreflang="en" target="_blank" title="To the team's GitHub repository"
             href="https://github.com/Campbell-L/CMAA-Web-Tech-Project">CMAA GitHub</a></p>
     <!-- Link To Management Login -->
-    <a hreflang="en" target="_self" title="To management login page"
-            href="login.php">ATCM Management</a>
+    <a hreflang="en" target="_self" title="To management"
+            href="user_check.php">ATCM Management</a>
 </footer>

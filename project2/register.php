@@ -1,3 +1,6 @@
+<?php
+    session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -40,6 +43,23 @@
 		<br>
 		<input type="submit" value="Register">
 		</form>
+
+		<?php
+			unset($_SESSION['username']);
+			if(isset($_SESSION['register_errors'])) {
+				$errors = $_SESSION['register_errors'];
+				if (count($errors) > 0) {
+					echo "<ul>";
+					$index = count($errors);
+					while ($index > 0){
+						echo "<li>" . $errors[$index - 1] . "</li>";
+						$index = $index - 1;
+					}
+					echo "</ul>";
+					unset($_SESSION['register_errors']);
+				}
+			}
+		?>
 
 		<h3>Already have an account? <a hreflang="en" target="_self" title="To management login page" href="login.php">Login page</a></h3>
 	</main>

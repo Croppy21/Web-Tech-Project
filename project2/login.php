@@ -1,8 +1,5 @@
 <?php
     session_start();
-    include 'settings.php';
-
-    $conn = mysqli_connect($host, $user, $pwd, $sql_db);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -36,8 +33,15 @@
 		</form>
 
 		<?php
-			if(isset($_SESSION['errors'])) {
-				$errors = $_SESSION['errors'];
+			unset($_SESSION['username']);
+			if(isset($_SESSION['success_msg'])) {
+				echo "<ul>";
+				echo "<li>" . $_SESSION['success_msg'] . "</li>";
+				echo "</ul>";
+				unset($_SESSION['success_msg']);
+			}
+			if(isset($_SESSION['login_errors'])) {
+				$errors = $_SESSION['login_errors'];
 				if (count($errors) > 0) {
 					echo "<ul>";
 					$index = count($errors);
@@ -46,6 +50,7 @@
 						$index = $index - 1;
 					}
 					echo "</ul>";
+					unset($_SESSION['login_errors']);
 				}
 			}
 		?>

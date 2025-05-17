@@ -13,16 +13,17 @@
     $data = htmlspecialchars($data);
     return $data;
     }
-    
+
     $errors = [];
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         unset($_SESSION['username']);
+        unset($_SESSION['success_msg']);
         $username = clean_input($_POST['username']);
         $password = clean_input($_POST['password']);
 
         if (empty($username)) {
-            $errors[] = "Name is empty";
+            $errors[] = "Username is empty";
         }
 
         if (empty($password)) {
@@ -43,16 +44,9 @@
         }
 
         if (count($errors) > 0) {
-            $_SESSION['errors'] = $errors;
+            $_SESSION['login_errors'] = $errors;
             header('Location:login.php');
             exit;
         }
-
-    } elseif(isset($_SESSION['username'])) {
-        header('Location:manage.php');
-        exit;
-    } else {
-        header('Location:login.php');
-        exit;
     }
 ?>
