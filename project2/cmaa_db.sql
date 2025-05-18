@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 17, 2025 at 08:42 AM
+-- Generation Time: May 18, 2025 at 10:50 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,31 @@ SET time_zone = "+00:00";
 --
 -- Database: `cmaa_db`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `employees`
+--
+
+CREATE TABLE `employees` (
+  `id` int(11) NOT NULL,
+  `first_name` varchar(50) NOT NULL,
+  `last_name` varchar(50) NOT NULL,
+  `stat` varchar(20) NOT NULL,
+  `email` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `employees`
+--
+
+INSERT INTO `employees` (`id`, `first_name`, `last_name`, `stat`, `email`) VALUES
+(1, 'test', 'test', 'management', 'test@atcm.com'),
+(2, 'Asha', 'Burdack', 'management', 'asha.b@atcm.com'),
+(3, 'Aaron', 'Dimovski', 'management', 'aaron.d@atcm.com'),
+(4, 'Campbell', 'Leishman', 'management', 'campbell.l@atcm.com'),
+(5, 'Mack', 'Cropman', 'management', 'mack.c@atcm.com');
 
 -- --------------------------------------------------------
 
@@ -87,7 +112,7 @@ CREATE TABLE `jobs` (
 INSERT INTO `jobs` (`title`, `job_ref_no`, `company`, `location`, `salary`, `description`, `responsibilities`, `qualifications`, `skills`) VALUES
 ('Network Adminstrator', 1, 'AusTech Computing and Manufacturing', 'On Site', '90k-100k yearly est.', 'A Network Administator positon involves the configuration and handling of operational systems with various network infrastructure. This role is responsible for managing on-premise tasks and contributing to a secure online enviroment. The Network Adminsitrator will also be in commuincation with various other positions or teams and lead collaboration in various technolgoical infrastcture projects. You will report to the IT Operations Manager.', 'Network Management; Security Responsibilites; Maintaing Cloud infrastcture; Documentation; Troubleshooting', '5+ Years of experience in system adminsitrations fields with expertise in network infrastutrue and cloud services; Proficient in Windows Sever enviroments; Strong knowledge of virtualization technologies (Hyper-V); Experience with cloud platforms (AWS); Networking knowledge (TCP/IP, DNS, DHCP, VPN, VLANs, firewalls); Experience in scripting languages (e.g., PowerShell, Bash); Knowledge of IT security standards and best practices (e.g., firewalls, intrusion detection encryption)', 'Excellent problem-solving skills; Ability to manage various projects and tasks simultaneously; Strong communication skills, including verbal and written; Work proficientlly in a team enviroment; Attention to detail; Professional organisational skills'),
 ('Senior Full-Stack Software Developer\r\n', 2, 'AusTech Computing and Manufacturing', 'On Site or Remote', '80k-100k yearly', 'As a Software Developer, you will manage the frontend and backend DANA framework which is our enviroment for our AusTech platform. In your role you will work closely with our Project Manager and a myriad of other development teams to create intuitive and engaing UI, as well as developing high-performance backend solutions. You will report to the Technical Lead on your project progress.', 'Design and implement user-friendly web interfaces;Ensure the technical feasibility of UI designs, optimizing the user experience across different devices and browsers;Work with databases (MySQL) to design efficient and scalable data models;Work with the development team and product manager on a daily basis to develop first-class product solutions;Communicate effectively with the product manager and other stakeholders to understand business requirements and translate them into technical solutions (and vice versa);Participate in code reviews, pair programming, and team meetings to share knowledge and best practices;Think critically to address complex problems, proposing innovative and practical solutions;Contribute to brainstorming sessions and provide technical insights into design discussions;Write clean, well-documented, and maintainable code with a focus on security, scalability, and performance', '5+ years of experience as a full stack developer;Strong experience managing Linux servers;Strong knowledge of frontend technologies (e.g., Angular);Proficiency in back-end frameworks (e.g., Node);Proficiency using database technologies (e.g., MySQL);Solid understanding of version control (Git);Experience with data security and privacy safeguards', 'Excellent problem-solving and communication skills, with an ability to articulate complex technical concepts to non-technical stakeholders;Experience with data security and privacy safeguards;Experience with containerization (e.g., Docker);Experience implementing DevOps practices;Experience with automated testing frameworks;Experience with CI/CD pipelines;Experience developing within the Angular and Node frameworks'),
-('Test', 3, 'Test', 'Test', '2345', 'Test', 'Test;Test;Test', 'Test;Test;Test;Test', 'Test;Test;Test;Test;Test;Test;Test');
+('test', 3, 'dfgdewrfg', 'rfgetrh', '345678', 'csfgfbh', 'fvgbh', 'dsfgb', 'fdgbh');
 
 -- --------------------------------------------------------
 
@@ -113,6 +138,12 @@ INSERT INTO `managers` (`username`, `email`, `password`) VALUES
 --
 
 --
+-- Indexes for table `employees`
+--
+ALTER TABLE `employees`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `eoi`
 --
 ALTER TABLE `eoi`
@@ -135,10 +166,16 @@ ALTER TABLE `managers`
 --
 
 --
+-- AUTO_INCREMENT for table `employees`
+--
+ALTER TABLE `employees`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
 -- AUTO_INCREMENT for table `eoi`
 --
 ALTER TABLE `eoi`
-  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `jobs`
