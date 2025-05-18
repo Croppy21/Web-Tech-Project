@@ -373,15 +373,27 @@ h4.value_heading {
 	padding: 2em;
 	color: #ffffff;
 	text-align: center;
+	display: flex;
+	flex-direction: column;
 }
 
 /* Footer link stlying */
+#foot p {
+	margin: 0.5em;
+}
+
 #foot a {
 	color: #aef6ab;
 }
 
 #foot a:hover {
 	color: #778276;
+}
+
+#management_links {
+	display: flex;
+	align-self: center;
+	flex-direction: row;
 }
 
 /* Adaptive home page content */
