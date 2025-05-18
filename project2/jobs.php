@@ -23,17 +23,38 @@
 			<h1 class="h1_jobs">Available Positions</h1>
 		</div>
 
-		<!-- A container used to contian the sticky aside -->
+		<!-- A container used to contain the sticky aside -->
 		<main>
 			<!-- Aside element used for quick naviagtion to available jobs-->
 			<aside id="jobs_aside">
 				<h2 class="aside_header">Quick Access for</h2>
 				<h2 class="aside_header">Current employment oppurtunities:</h2>
 				<ol id="aside_ol">
-					<li> <a href="#network_admin" class="jobs_link">Network Adminsitrator</a></li>
-					<li> <a href="#software_dev" class="jobs_link">Senior Full-Stack Software Developer</a></li>
-				</ol>
-			</aside>
+                <?php
+                        require_once "settings.php";
+
+                        $dbconn = @mysqli_connect($host, $user, $pwd, $sql_db);
+
+                        if ($dbconn) {
+                            $query = "SELECT job_ref_no, title FROM jobs ORDER BY job_ref_no"; // Ensures correct order 
+                            $result = mysqli_query($dbconn, $query);
+
+                            if ($result && mysqli_num_rows($result) > 0) {
+                                while ($row = mysqli_fetch_assoc($result)) {
+                                    $job_id_aside = 'job_' . htmlspecialchars($row['job_ref_no']);
+                                    $job_title_aside = htmlspecialchars($row['title']);
+                                    echo "<li> <a href=\"#{$job_id_aside}\" class=\"jobs_link\">{$job_title_aside}</a></li>\n";
+                                }
+                            } else {
+                                echo "<p>There are no jobs to display.</p>";
+                            }
+                            mysqli_close($dbconn);
+                        } else {
+                            echo "<p>Unable to connect to the database.</p>";
+                        }
+                    ?>
+                </ol>
+            </aside>
 
 			<!--Job Position 1: Network Administrator-->
             <!--Hyperlink to resource for reference, https://www.linkedin.com/jobs/view/4187493257?trk=li_appcast_Global_careers_jobsgtm_a26fdb21-e6c8-4e30-ac01-94f999ffd388_job-dist&utm_medium=jobdist&mcid=6810586802156523523&utm_source=appcast&ePP=CwEAAAGV2WVT73GJbpFzAVikb1o6028yo9kpqiCAcfUzzf9HBWhQiCYjCQi-myZRffvvyzPoCgUoln-wSvmjUiqmKHB59_BlHa63FUPw5A&ccuid=60879276924-->
@@ -52,7 +73,7 @@
 
         if ($result && mysqli_num_rows($result) > 0) {
             while ($row = mysqli_fetch_assoc($result)) {
-                echo '<section class="jobs">';
+                echo '<section class="jobs" id="job_' . htmlspecialchars($row['job_ref_no']) . '">';
                 echo "<h2>" . htmlspecialchars($row['title']) . "</h2>";
                 echo "<h3> ATCM" . htmlspecialchars($row['job_ref_no']) . "</h3>";
                 echo "<h3>" . htmlspecialchars($row['company']) . "</h3>";
