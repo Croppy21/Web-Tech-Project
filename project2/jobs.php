@@ -41,9 +41,9 @@
 
                             if ($result && mysqli_num_rows($result) > 0) {
                                 while ($row = mysqli_fetch_assoc($result)) {
-                                    $job_id_aside = 'job_' . htmlspecialchars($row['job_ref_no']);
-                                    $job_title_aside = htmlspecialchars($row['title']);
-                                    echo "<li> <a href=\"#{$job_id_aside}\" class=\"jobs_link\">{$job_title_aside}</a></li>\n";
+                                    $job_id = 'job_' . htmlspecialchars($row['job_ref_no']);
+                                    $job_title = htmlspecialchars($row['title']);
+                                    echo "<li> <a href=\"#{$job_id}\" class=\"jobs_link\">{$job_title}</a></li>\n";
                                 }
                             } else {
                                 echo "<p>There are no jobs to display.</p>";
