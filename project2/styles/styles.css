@@ -375,6 +375,13 @@ h4.value_heading {
 	text-align: center;
 }
 
+#foot.fixed {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+}
+
 /* Footer link stlying */
 #foot a {
 	color: #aef6ab;
@@ -476,7 +483,7 @@ legend {
 }
 
 fieldset {
-	border: 1px solid black;
+	border: 5px double green;
 	padding: 1.25em;
 	margin: 1em 0;
 	border-radius: 5px;
@@ -508,25 +515,32 @@ fieldset {
 
 
 /*form button styles*/
-#button-container {
-	display: inline-block;
-	justify-content: center;
-	align-items: center;
-	margin: 0.5em 0;
-	padding: 0.5em;
-	width: 95%;
-}
 
-#button-container button {
-	background-color: black;
+.FormButton {
+	background-color: rgba(66, 163, 2, 0.781);;
 	color: white;
-	padding: 0.5em 1em;
 	border: none;
 	border-radius: 5px;
 	cursor: pointer;
+	padding: 0.5em 1em;
+	font-size: 1.25em;
+	text-align: center;
+}
+
+.FormButton a {
+	background-color: black;
+	color: white;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	padding: 0.5em;
 	font-size: 1em;
-	margin-left: 3em;
-	margin-right: 1em;
+	text-align: center;
+}
+
+#button-container {
+	text-align: center;
+	padding-bottom: 1em;
 }
 
 /* postcode errors */
@@ -995,7 +1009,7 @@ table#about-table tbody tr:nth-child(11) {
 		padding-bottom: 1rem;
 	}
 
-	#about-article{
+	#about-article {
 		width: 60%;
 	}
 
@@ -1043,32 +1057,49 @@ table#about-table tbody tr:nth-child(11) {
 }
 
 
-/* for processEOI.php*/
+/* errors for appy.php form*/
+/* Error message container */
 .error {
-	margin-left: 15%;
-    color: red;
-    font-weight: bold;
+	color: red;
+	font-weight: bold;
+	border: 2px solid red;
+	border-radius: 5px;
+	padding: 1em;
+	text-align: center;
+	margin: 1em auto;
+	max-width: 40%;
+	background-color: #f8d7da;
 }
 
-#backButtonEOI {
-	margin-left: 15%;
-	background-color: none;
-	border: none;
-	border-radius: 20px;
-	color: black;
-	padding: 7.5px 16px;
+.errorHeading {
+	color: red;
+	font-weight: bold;
+	padding: 1em;
 	text-align: center;
-	text-decoration: none;
-	display: inline-block;
-	font-size: 16px;
-	margin: 4px 2px;
-	cursor: pointer;
+	margin: 1em auto;
+	max-width: 50%;
+}
+#GoBackError {
+	text-align: center;
+	margin-top: 1em;
+	text-decoration: underline;
 }
 
 .success {
-    color: green;
-    font-weight: bold;
+	color: green;
+	font-weight: bold;
+	margin-top: 1em;
+	text-align: center;
 }
+
+.success a {
+	color: green;
+	text-decoration: underline;
+}
+.success p {
+	color:black;
+}
+
 
 /* Login and signup page styling */
 #main_logsign {
@@ -1079,6 +1110,6 @@ table#about-table tbody tr:nth-child(11) {
 	border-radius: 10px;
 }
 
-#main_logsign label{
+#main_logsign label {
 	font-weight: 400;
 }

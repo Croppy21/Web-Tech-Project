@@ -30,8 +30,8 @@
 				<h2 class="aside_header">Quick Access for</h2>
 				<h2 class="aside_header">Current employment oppurtunities:</h2>
 				<ol id="aside_ol">
-					<li> <a href="#job_1" class="jobs_link">Network Adminsitrator</a></li>
-					<li> <a href="#job_2" class="jobs_link">Senior Full-Stack Software Developer</a></li>
+					<li> <a href="#network_admin" class="jobs_link">Network Adminsitrator</a></li>
+					<li> <a href="#software_dev" class="jobs_link">Senior Full-Stack Software Developer</a></li>
 				</ol>
 			</aside>
 
@@ -52,7 +52,7 @@
 
         if ($result && mysqli_num_rows($result) > 0) {
             while ($row = mysqli_fetch_assoc($result)) {
-                echo '<section class="jobs" id="job_' . htmlspecialchars($row['job_ref_no']) . '">';
+                echo '<section class="jobs">';
                 echo "<h2>" . htmlspecialchars($row['title']) . "</h2>";
                 echo "<h3> ATCM" . htmlspecialchars($row['job_ref_no']) . "</h3>";
                 echo "<h3>" . htmlspecialchars($row['company']) . "</h3>";
