@@ -65,9 +65,9 @@
 
 					<!-- Phone Number -->
 					<label for="phone">Phone Number:</label>
-					<input class="apply-input" type="tel" id="phone" name="phone"
-						pattern="^(02|03|04|07|08)[ ]?\d{4}[ ]?\d{4}$" maxlength="13" required
-						title="Enter a valid 10-digit Australian phone number with optional spaces (e.g. 04 1234 5678)"><br>
+					<input class="apply-input" type="text" id="phone" name="phone"
+						pattern="^[0-9\s]{8,12}"required
+						title="Enter a valid 10-digit Australian phone number with optional spaces"><br>
 
 
 					<!-- Email Address -->
