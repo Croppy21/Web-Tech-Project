@@ -13,8 +13,8 @@
     <?php
         if ($current_page == "manage"){
             echo "<section id='management_links'>";          
-            echo "<p><a hreflang='en' target='_self' title='Logout To Management Login' href='login.php'>Login</a></p>";
-            echo "<p><a hreflang='en' target='_self' title='logout To Management Registration' href='register.php'>Register</a></p>";
+            echo "<p><a hreflang='en' target='_self' title='Logout to Management Login' href='login.php'>Login</a></p>";
+            echo "<p><a hreflang='en' target='_self' title='logout to Management Registration' href='register.php'>Register</a></p>";
             echo "</section>";
         }
     ?>

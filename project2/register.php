@@ -26,19 +26,10 @@
 		<label for="username">Username:</label>
 		<input type="text" id="username" name="username" required>
 		<br>
-		<label for="email">Company email:</label>
+		<label for="email">ATCM Email:</label>
 		<input type="text" id="email" name="email" required>
 		<br>
-		<label for="password">Secure password:</label>
-		<!-- <section id="pass_reqs">
-			<h4>Requires:</h4>
-			<ul>
-				<li>At least 6 characters</li>
-				<li>At least 1 number</li>
-				<li>At least 1 uppercase letter</li>
-				<li>At least 1 lowercase letter</li>
-			</ul>
-		</section> -->
+		<label for="password">Password:</label>
 		<input type="text" id="password" name="password" required>
 		<br>
 		<input type="submit" value="Register">
