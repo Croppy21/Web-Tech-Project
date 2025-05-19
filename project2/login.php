@@ -18,23 +18,7 @@
 </head>
 
 <body>
-<<<<<<< Updated upstream
-    <?php include 'header.inc'; ?>
-	<main id="main_logsign">
-		<h2>Management Login</h2>
-		<h3>Please login to acess ATCM management</h3>
-		<form action="process_login.php" method="post">
-		<label for="username">Username:</label>
-		<input type="text" id="username" name="username" required>
-		<br>
-		<label for="password">Password:</label>
-		<input type="password" id="password" name="password" required>
-		<br>
-		<input type="submit" value="Sign In">
-		</form>
-=======
     <div class="page-wrapper">
->>>>>>> Stashed changes
 
         <?php include 'header.inc'; ?>
 

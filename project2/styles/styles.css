@@ -394,6 +394,8 @@ h4.value_heading {
 	padding: 2em;
 	color: #ffffff;
 	text-align: center;
+	display: flex;
+	flex-direction: column;
 }
 
 /* Footer link stlying */
@@ -913,12 +915,14 @@ table#about-table tbody tr:nth-child(11) {
 	grid-column-start: 2;
 
 	margin: 0;
-	padding: 0 1rem;
+	padding: 0;
 
 }
 
 #manage-main h2 {
 	font-size: 40px;
+	margin-bottom: 0;
+	
 }
 
 #manage-aside {
@@ -957,8 +961,23 @@ table#about-table tbody tr:nth-child(11) {
 
 #menu-options-section {
 	width: 100%;
+	margin: 0;
+	padding: 0;
 	max-height: 100vh;
 	overflow-x: auto;
+}
+
+#entry-count-cont p {
+	font-style: italic;
+	background-color: #ddd;
+	border-radius: 20px;
+	padding: 0.1rem 0.3rem;
+}
+
+#entry-count-cont {
+	display: flex;
+	justify-content: center;
+	padding: 0;
 }
 
 #eoi-table {
@@ -974,9 +993,26 @@ table#about-table tbody tr:nth-child(11) {
 	font-size: 20px;
 }
 
+.th-cont {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.sort-btn {
+	background: none;
+	border: none;
+	font-size: 1rem;
+	color: white;
+}
+
+.sort-btn:hover {
+	text-decoration: underline;
+	
+}
+
 #eoi-table th {
 	background-color: #224e2c;
-	color: white;
 	border: black 1.5px solid;
 }
 
