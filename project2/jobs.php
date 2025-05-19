@@ -33,21 +33,25 @@
                 <?php
                         require_once "settings.php";
 
-                        $dbconn = @mysqli_connect($host, $user, $pwd, $sql_db);
+                        $dbconn = @mysqli_connect($host, $user, $pwd, $sql_db); // Establishes connection to the MySQL database
 
                         if ($dbconn) {
-                            $query = "SELECT job_ref_no, title FROM jobs ORDER BY job_ref_no"; // Ensures correct order 
-                            $result = mysqli_query($dbconn, $query);
+                            $query = "SELECT job_ref_no, title FROM jobs ORDER BY job_ref_no"; // Ensures correct order, SQL query that is executed
+                            $result = mysqli_query($dbconn, $query); // Executes the SQL query using the established database connection ($dbconn)
 
-                            if ($result && mysqli_num_rows($result) > 0) {
-                                while ($row = mysqli_fetch_assoc($result)) {
-                                    $job_id = 'job_' . htmlspecialchars($row['job_ref_no']);
-                                    $job_title = htmlspecialchars($row['title']);
+                            if ($result && mysqli_num_rows($result) > 0) { // Checks if query was executed successfully and if any rows returned
+                                while ($row = mysqli_fetch_assoc($result)) { // Iterates through each row in the database
+                                    // htmlspecialchars() is used to prevent potential XSS
+                                    $job_id = 'job_' . htmlspecialchars($row['job_ref_no']); 
+                                    $job_title = htmlspecialchars($row['title']); 
+                                    // Echoes each job listing as an ordered list, internal link for access and class for CSS styling
                                     echo "<li> <a href=\"#{$job_id}\" class=\"jobs_link\">{$job_title}</a></li>\n";
                                 }
                             } else {
+                               // Executes if the query failed or returned no rows
                                 echo "<p>There are no jobs to display.</p>";
                             }
+                            // Closes the database connection
                             mysqli_close($dbconn);
                         } else {
                             echo "<p>Unable to connect to the database.</p>";
@@ -82,7 +86,10 @@
                 echo "<h4 class=\"job_desc_h\">Position Description</h4>";
                 echo "<p>" . htmlspecialchars($row['description']) . "</p>";
                 echo "<h4 class=\"job_desc_h\">Key Responsibilities</h4>";
+                // Returns an array of strings, ";" is used to split each string
                 $responsibilities = explode(";", $row['responsibilities']);
+                // Iterates through each row in the database
+                // Trim removes any leading or trailing whitespace 
                 echo "<ul>";
                     for ($i = 0; $i < count($responsibilities); $i++) {
                 echo "<li>" . htmlspecialchars(trim($responsibilities[$i])) . "</li>\n";
