@@ -652,7 +652,7 @@ fieldset {
 	margin-left: -10px;
 	box-shadow: 5px 10px rgb(60, 179, 76);
 	margin-bottom: 25px;
-	max-height: 200px;
+	max-height: 300px;
 	overflow-y: auto;
 }
 
