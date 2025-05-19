@@ -1,5 +1,11 @@
 <?php
     session_start();
+	include 'settings.php';
+
+    $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+    if(!$conn){
+        die("Database connection failed: " . mysqli_connect_error);
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,7 +28,7 @@
     <?php include 'header.inc'; ?>
 	<main id="main_logsign">
 		<h2>Management Registration</h2>
-		<h3>Register for an ATCM management account</h3>
+		<h3>Register ATCM employees for site management</h3>
 		<form action="process_registration.php" method="post">
 		<label for="username">Username:</label>
 		<input type="text" id="username" name="username" required>
@@ -37,7 +43,26 @@
 		</form>
 
 		<?php
-			unset($_SESSION['username']);
+			if (!isset($_SESSION['username'])) {
+				header('Location:login.php');
+        		exit;
+			} else {
+				$username = $_SESSION['username'];
+				$query = "SELECT * FROM managers WHERE username = '$username'";
+                $result = mysqli_query($conn, $query);
+                $user = mysqli_fetch_assoc($result);
+
+				if ($user['admin'] != '1') {
+					header('Location:login.php');
+        			exit;
+				}
+			}
+			if(isset($_SESSION['success_msg'])) {
+				echo "<p>" . $_SESSION['success_msg'][0] . "</p>";
+				echo "<p>" . $_SESSION['success_msg'][1] . "</p>";
+				echo "<p>" . $_SESSION['success_msg'][2] . "</p>";
+				unset($_SESSION['success_msg']);
+			}
 			if(isset($_SESSION['register_errors'])) {
 				$errors = $_SESSION['register_errors'];
 				if (count($errors) > 0) {
@@ -52,8 +77,12 @@
 				}
 			}
 		?>
-
-		<h3>Already have an account? <a hreflang="en" target="_self" title="To management login page" href="login.php">Login page</a></h3>
+		<br>
+		<a hreflang='en' target='_self' title='To Management Login' href='login.php'>Login with a different account</a>
+		<br>
+        <a hreflang='en' target='_self' title='To EOI Management' href='manage.php'>Back to EOI</a>
+		<br>
+		<a hreflang='en' target='_self' title='Logout of management' href='logout.php'>Log out</a>
 	</main>
     <?php include 'footer.inc'; ?>
 	</div>

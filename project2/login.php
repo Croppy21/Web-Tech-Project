@@ -37,11 +37,6 @@
             </form>
 
             <?php
-                unset($_SESSION['username']);
-                if(isset($_SESSION['success_msg'])) {
-                    echo "<ul><li>" . $_SESSION['success_msg'] . "</li></ul>";
-                    unset($_SESSION['success_msg']);
-                }
                 if(isset($_SESSION['login_errors'])) {
                     $errors = $_SESSION['login_errors'];
                     if (count($errors) > 0) {
@@ -54,8 +49,6 @@
                     }
                 }
             ?>
-
-            <h3>Don't have an account? <a href="register.php">Register here</a></h3>
         </main>
 
         <?php include 'footer.inc'; ?>

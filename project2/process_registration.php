@@ -16,8 +16,16 @@
     
     $errors = [];
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        unset($_SESSION['username']);
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_SESSION['username'])) {
+        $username = $_SESSION['username'];
+        $query = "SELECT * FROM managers WHERE username = '$username'";
+        $result = mysqli_query($conn, $query);
+        $user = mysqli_fetch_assoc($result);
+        if ($user['admin'] != '1') {
+            header('Location:login.php');
+            exit;
+        }
+
         $username = clean_input($_POST['username']);
         $password = clean_input($_POST['password']);
         $email = clean_input($_POST['email']);
@@ -42,9 +50,9 @@
             $user = mysqli_fetch_assoc($result);
             
             if (!$user){
-                $errors[] = "Please use your ATCM employee email";
+                $errors[] = "ATCM employee email not found";
             } elseif($user['stat'] != 'management') {
-                $errors[] = "Sorry, you don't have managment access";
+                $errors[] = "This employee doesn't have management access";
             } else {
                 $query = "SELECT * FROM managers WHERE username = '$username' OR  email = '$email'";
                 $result = mysqli_query($conn, $query);
@@ -63,9 +71,11 @@
             $query = "INSERT INTO managers (username, email, password) VALUES ('$username', '$email', '$password')";
             $result = mysqli_query($conn, $query);
             if ($result) {
-                $success_msg = "Registration successful, please login";
+                $success_msg[] = "Registration successful:";
+                $success_msg[] = "Username: " . $username;
+                $success_msg[] = "Email: " . $email;
                 $_SESSION['success_msg'] = $success_msg;
-                header('Location:login.php');
+                header('Location:register.php');
                 exit;
             } else {
                 $errors[] = "Registration failed, please try again";
