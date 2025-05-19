@@ -36,10 +36,23 @@ h3 {
 	font-weight: 500;
 }
 
-/* Remove default margin from body*/
+/* Ensure the full height is available */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Main content stretches to fill space */
+main {
+    flex: 1;
+}
+
+/* Remove default margin from body
 body {
 	margin: 0;
-}
+}*/
 
 /* Horizontal line color */
 hr {
@@ -368,20 +381,19 @@ h4.value_heading {
 }
 
 /* Footer */
+
+/* Wrapper to hold the page structure */
+.page-wrapper{
+    min-height: 100vh;         /* Full viewport height */
+    display: flex;
+    flex-direction: column;
+}
+
 #foot {
 	background-color: #224e2c;
 	padding: 2em;
 	color: #ffffff;
 	text-align: center;
-	display: flex;
-	flex-direction: column;
-}
-
-#foot.fixed {
-	position: fixed;
-	bottom: 0;
-	left: 0;
-	right: 0;
 }
 
 /* Footer link stlying */
@@ -527,8 +539,9 @@ fieldset {
 
 
 /*form button styles*/
+
 .FormButton {
-	background-color: rgba(66, 163, 2, 0.781);
+	background-color: rgba(66, 163, 2, 0.781);;
 	color: white;
 	border: none;
 	border-radius: 5px;
@@ -1070,8 +1083,8 @@ table#about-table tbody tr:nth-child(11) {
 /* errors for appy.php form*/
 /* Error message container */
 .error {
-    color: red;
-    font-weight: bold;
+	color: red;
+	font-weight: bold;
 	border: 2px solid red;
 	border-radius: 5px;
 	padding: 1em;
@@ -1089,7 +1102,6 @@ table#about-table tbody tr:nth-child(11) {
 	margin: 1em auto;
 	max-width: 50%;
 }
-
 #GoBackError {
 	text-align: center;
 	margin-top: 1em;
@@ -1097,8 +1109,8 @@ table#about-table tbody tr:nth-child(11) {
 }
 
 .success {
-    color: green;
-    font-weight: bold;
+	color: green;
+	font-weight: bold;
 	margin-top: 1em;
 	text-align: center;
 }
@@ -1110,6 +1122,7 @@ table#about-table tbody tr:nth-child(11) {
 .success p {
 	color:black;
 }
+
 
 /* Login and signup page styling */
 #main_logsign {
