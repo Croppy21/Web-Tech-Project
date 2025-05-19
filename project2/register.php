@@ -18,6 +18,7 @@
 </head>
 
 <body>
+	<div class="page-wrapper">
     <?php include 'header.inc'; ?>
 	<main id="main_logsign">
 		<h2>Management Registration</h2>
@@ -64,4 +65,7 @@
 		<h3>Already have an account? <a hreflang="en" target="_self" title="To management login page" href="login.php">Login page</a></h3>
 	</main>
     <?php include 'footer.inc'; ?>
+	</div>
 </body>
+
+</html>

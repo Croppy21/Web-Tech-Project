@@ -37,11 +37,27 @@
         }
 
         if (count($errors) == 0) {
+<<<<<<< Updated upstream
             $query = "SELECT * FROM managers WHERE username = '$username' OR  email = '$email'";
             $result = mysqli_query($conn, $query);
             $user = mysqli_fetch_assoc($result);
             if ($user){
                 $errors[] = "Email or username already associated with an account";
+=======
+            $query = "SELECT * FROM employees WHERE email = '$email' AND stat = 'management'";
+            $result = mysqli_query($conn, $query);
+            $user = mysqli_fetch_assoc($result);
+            
+            if (!$user){
+                $errors[] = "Please use your ATCM employee email";
+            } else {
+                $query = "SELECT * FROM managers WHERE username = '$username' OR  email = '$email'";
+                $result = mysqli_query($conn, $query);
+                $user = mysqli_fetch_assoc($result);
+                if ($user){
+                    $errors[] = "Email or username already associated with an account";
+                }
+>>>>>>> Stashed changes
             }
         }
 

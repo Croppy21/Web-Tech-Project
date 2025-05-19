@@ -36,10 +36,23 @@ h3 {
 	font-weight: 500;
 }
 
-/* Remove default margin from body*/
+/* Ensure the full height is available */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Main content stretches to fill space */
+main {
+    flex: 1;
+}
+
+/* Remove default margin from body
 body {
 	margin: 0;
-}
+}*/
 
 /* Horizontal line color */
 hr {
@@ -368,6 +381,14 @@ h4.value_heading {
 }
 
 /* Footer */
+
+/* Wrapper to hold the page structure */
+.page-wrapper{
+    min-height: 100vh;         /* Full viewport height */
+    display: flex;
+    flex-direction: column;
+}
+
 #foot {
 	background-color: #224e2c;
 	padding: 2em;
@@ -375,14 +396,15 @@ h4.value_heading {
 	text-align: center;
 }
 
-#foot.fixed {
-	position: fixed;
-	bottom: 0;
-	left: 0;
-	right: 0;
-}
 
 /* Footer link stlying */
+<<<<<<< Updated upstream
+=======
+#foot p {
+	margin: 0.5em;
+}
+s
+>>>>>>> Stashed changes
 #foot a {
 	color: #aef6ab;
 }
@@ -391,6 +413,16 @@ h4.value_heading {
 	color: #778276;
 }
 
+<<<<<<< Updated upstream
+=======
+
+#management_links {
+	display: flex;
+	align-self: center;
+	flex-direction: row;
+}
+
+>>>>>>> Stashed changes
 /* Adaptive home page content */
 
 /* When the screen is >870px wide */
