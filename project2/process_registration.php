@@ -37,12 +37,14 @@
         }
 
         if (count($errors) == 0) {
-            $query = "SELECT * FROM employees WHERE email = '$email' AND stat = 'management'";
+            $query = "SELECT * FROM employees WHERE email = '$email'";
             $result = mysqli_query($conn, $query);
             $user = mysqli_fetch_assoc($result);
             
             if (!$user){
                 $errors[] = "Please use your ATCM employee email";
+            } elseif($user['stat'] != 'management') {
+                $errors[] = "Sorry, you don't have managment access";
             } else {
                 $query = "SELECT * FROM managers WHERE username = '$username' OR  email = '$email'";
                 $result = mysqli_query($conn, $query);
