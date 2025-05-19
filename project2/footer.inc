@@ -1,4 +1,4 @@
-<footer id="foot">
+<footer id="foot" class="<?php echo isset($current_page) ? 'footer-' . $current_page : ''; ?>">
     <!-- Contact email -->
     <p>Contact us: <a class="email" href="mailto:contact@austechcm.com.au">contact@atcm.com.au</a></p>
     <!-- Jira link -->

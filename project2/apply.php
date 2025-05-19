@@ -23,7 +23,7 @@
 			<p id="Instructions">Please fill out the form below to apply for the job position. <br> All fields are
 				required unless otherwise specified.</p>
 
-			<form id="applicationForm" action="processEOI.php" method="post" novalidate>
+			<form id="applicationForm" action="process_EOI.php" method="post" novalidate>
 				<fieldset>
 					<!-- Job Reference number -->
 					<legend>Job Details</legend>

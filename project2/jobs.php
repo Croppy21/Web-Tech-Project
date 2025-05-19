@@ -73,7 +73,7 @@
 
         if ($result && mysqli_num_rows($result) > 0) {
             while ($row = mysqli_fetch_assoc($result)) {
-                echo '<section class="jobs" id="job_' . htmlspecialchars($row['job_ref_no']) . '">';
+                echo '<section class="jobs">';
                 echo "<h2>" . htmlspecialchars($row['title']) . "</h2>";
                 echo "<h3> ATCM" . htmlspecialchars($row['job_ref_no']) . "</h3>";
                 echo "<h3>" . htmlspecialchars($row['company']) . "</h3>";
