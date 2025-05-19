@@ -50,10 +50,10 @@
 				$username = $_SESSION['username'];
 				$query = "SELECT * FROM managers WHERE username = '$username'";
                 $result = mysqli_query($conn, $query);
-                $user = mysqli_fetch_assoc($result);
+                $person = mysqli_fetch_assoc($result);
 
-				if ($user['admin'] != '1') {
-					header('Location:login.php');
+				if ($person['admin'] != '1') {
+					header('Location:user_check.php');
         			exit;
 				}
 			}
@@ -76,6 +76,7 @@
 					unset($_SESSION['register_errors']);
 				}
 			}
+			mysqli_close($conn);
 		?>
 		<br>
 		<a hreflang='en' target='_self' title='To Management Login' href='login.php'>Login with a different account</a>

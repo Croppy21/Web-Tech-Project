@@ -20,8 +20,8 @@
         $username = $_SESSION['username'];
         $query = "SELECT * FROM managers WHERE username = '$username'";
         $result = mysqli_query($conn, $query);
-        $user = mysqli_fetch_assoc($result);
-        if ($user['admin'] != '1') {
+        $person = mysqli_fetch_assoc($result);
+        if ($person['admin'] != '1') {
             header('Location:login.php');
             exit;
         }
@@ -47,17 +47,17 @@
         if (count($errors) == 0) {
             $query = "SELECT * FROM employees WHERE email = '$email'";
             $result = mysqli_query($conn, $query);
-            $user = mysqli_fetch_assoc($result);
+            $person = mysqli_fetch_assoc($result);
             
-            if (!$user){
+            if (!$person){
                 $errors[] = "ATCM employee email not found";
-            } elseif($user['stat'] != 'management') {
+            } elseif($person['stat'] != 'management') {
                 $errors[] = "This employee doesn't have management access";
             } else {
                 $query = "SELECT * FROM managers WHERE username = '$username' OR  email = '$email'";
                 $result = mysqli_query($conn, $query);
-                $user = mysqli_fetch_assoc($result);
-                if ($user){
+                $person = mysqli_fetch_assoc($result);
+                if ($person){
                     $errors[] = "Email or username already associated with an account";
                 }
             }
@@ -89,4 +89,5 @@
         header('Location:register.php');
         exit;
     }
+    mysqli_close($conn);
 ?>

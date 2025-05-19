@@ -22,15 +22,7 @@
 		if(!isset($_SESSION['username'])) {
 			header('Location:login.php');
 			exit;
-    	} else {
-			$username = $_SESSION['username'];
-			$query = "SELECT * FROM managers WHERE username = '$username'";
-			$result = mysqli_query($conn, $query);
-			if (!$result) {
-				header('Location:login.php');
-				exit;
-			}
-		}
+    	}
     	
     	// Set default values for sorting
 		// Sort ascending by default
@@ -145,8 +137,20 @@
 
 		<a hreflang='en' target='_self' title='To Management Login' href='login.php'>Login with a different account</a>
 		<br>
-        <a hreflang='en' target='_self' title='To Management Registration' href='register.php'>Register new manager</a>
-		<br>
+		<?php
+			$conn = mysqli_connect($host, $user, $pwd, $sql_db);
+			if(!$conn){
+				die("Database connection failed: " . mysqli_connect_error);
+			}
+			$username = $_SESSION['username'];
+			$query = "SELECT * FROM managers WHERE username = '$username'";
+			$result = mysqli_query($conn, $query);
+			$person = mysqli_fetch_assoc($result);
+			if($person['admin'] == '1'){ 
+				echo "<a hreflang='en' target='_self' title='To Management Registration' href='register.php'>Register new manager</a><br>"; 
+			} 
+			mysqli_close($conn);
+		?>
 		<a hreflang='en' target='_self' title='Logout of management' href='logout.php'>Log out</a>
 	</aside>
 	

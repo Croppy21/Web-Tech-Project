@@ -33,9 +33,9 @@
         if (count($errors) == 0) {
             $query = "SELECT * FROM managers WHERE username = '$username' AND password = '$password'";
             $result = mysqli_query($conn, $query);
-            $user = mysqli_fetch_assoc($result);
-            if ($user['username'] == $username){
-                $_SESSION['username'] = $user['username'];
+            $person = mysqli_fetch_assoc($result);
+            if ($person['username'] == $username){
+                $_SESSION['username'] = $person['username'];
                 header('Location:manage.php');
                 exit;
             } else {
@@ -49,4 +49,5 @@
             exit;
         }
     }
+    mysqli_close($conn);
 ?>
