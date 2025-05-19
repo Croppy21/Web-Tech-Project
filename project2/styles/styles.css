@@ -528,7 +528,7 @@ fieldset {
 
 /*form button styles*/
 .FormButton {
-	background-color: rgba(66, 163, 2, 0.781);;
+	background-color: rgba(66, 163, 2, 0.781);
 	color: white;
 	border: none;
 	border-radius: 5px;
@@ -963,7 +963,6 @@ table#about-table tbody tr:nth-child(11) {
 	background-color: #224e2c;
 	color: white;
 	border: black 1.5px solid;
-	/* border: none; */
 }
 
 .manage-btn {
