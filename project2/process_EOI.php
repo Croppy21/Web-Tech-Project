@@ -5,83 +5,115 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="Author" content="Mack Cropman" />
-    <meta name="description" content="Application form for job position" />
-    <meta name="keywords" content="form, application, job, position, apply, submit" />
+    <meta name="description" content="Application form confirmation" />
+    <meta name="keywords" content="form, application, job, position, confirmation" />
     <title>Confirmation</title>
     <link rel="icon" href="images/favicon.png" type="image/x-icon" />
     <link rel="stylesheet" href="styles/styles.css" />
     <?php $current_page = "confirmation"; ?>
 </head>
+
 <body>
     <div class="page-wrapper">
+        <?php include 'header.inc'; ?>
         <?php
-        require_once 'settings.php';
-        include 'header.inc';
+        session_start();
 
-        // Redirect if not POST request
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header("Location: index.php");
             exit();
         }
 
+        require_once 'settings.php';
+
         // Connect to database
         $conn = new mysqli($host, $user, $pwd, $sql_db);
         if ($conn->connect_error) {
-            die("<p class='error'>Connection failed: " . $conn->connect_error . "</p>");
+            die("<p class='error'>Connection failed: " . htmlspecialchars($conn->connect_error) . "</p>");
         }
 
-        // Create EOI table if it doesn't exist
+        // Create table if not exists
         $create_table_sql = "
-    CREATE TABLE IF NOT EXISTS EOI (
-        eoi_number INT AUTO_INCREMENT PRIMARY KEY,
-        job_ref VARCHAR(10) NOT NULL,
-        first_name VARCHAR(20) NOT NULL,
-        last_name VARCHAR(20) NOT NULL,
-        dob DATE NOT NULL,
-        gender VARCHAR(10) NOT NULL,
-        street_address VARCHAR(100) NOT NULL,
-        suburb_town VARCHAR(40) NOT NULL,
-        state VARCHAR(3) NOT NULL,
-        postcode VARCHAR(4) NOT NULL,
-        email VARCHAR(100) NOT NULL,
-        phone VARCHAR(12) NOT NULL,
-        skill1 VARCHAR(50),
-        skill2 VARCHAR(50),
-        skill3 VARCHAR(50),
-        skill4 VARCHAR(50),
-        skill5 VARCHAR(50),
-        skill6 VARCHAR(50),
-        other_skills TEXT,
-        status VARCHAR(20) DEFAULT 'New',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    ) ENGINE=InnoDB;
-    ";
+CREATE TABLE IF NOT EXISTS EOI (
+    eoi_number INT AUTO_INCREMENT PRIMARY KEY,
+    job_ref VARCHAR(10) NOT NULL,
+    first_name VARCHAR(20) NOT NULL,
+    last_name VARCHAR(20) NOT NULL,
+    dob DATE NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    street_address VARCHAR(100) NOT NULL,
+    suburb_town VARCHAR(40) NOT NULL,
+    state VARCHAR(3) NOT NULL,
+    postcode VARCHAR(4) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(12) NOT NULL,
+    skill1 VARCHAR(50),
+    skill2 VARCHAR(50),
+    skill3 VARCHAR(50),
+    skill4 VARCHAR(50),
+    skill5 VARCHAR(50),
+    skill6 VARCHAR(50),
+    other_skills TEXT,
+    status VARCHAR(20) DEFAULT 'New',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;";
         $conn->query($create_table_sql);
 
-        // Sanitize input function
+        // Sanitise input function
         function sanitise_input($data)
         {
-            return htmlspecialchars(stripslashes(trim($data)));
+            $data = trim($data); // Remove extra whitespace
+            $data = strip_tags($data); // Strip any HTML tags
+            $data = htmlspecialchars($data, ENT_NOQUOTES, 'UTF-8'); // Convert special characters, but allow quotes
+            return $data;
         }
 
-        // Initialize errors array and eoi_number
+
+        // Validate postcode by state
+        function is_postcode_valid_for_state($postcode, $state)
+        {
+            $postcode = intval($postcode);
+
+            $state_ranges = [
+                "VIC" => [[3000, 3999], [8000, 8999]],
+                "NSW" => [[1000, 2599], [2619, 2899], [2921, 2999]],
+                "QLD" => [[4000, 4999], [9000, 9999]],
+                "SA" => [[5000, 5799]],
+                "WA" => [[6000, 6797], [6800, 6999]],
+                "TAS" => [[7000, 7799]],
+                "ACT" => [[200, 299], [2600, 2618]],
+                "NT" => [[800, 899], [900, 999]]
+            ];
+
+            if (!array_key_exists($state, $state_ranges)) {
+                return false;
+            }
+
+            foreach ($state_ranges[$state] as $range) {
+                if ($postcode >= $range[0] && $postcode <= $range[1]) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         $errors = [];
         $eoi_number = null;
 
-        // Process and validate form inputs
+        // Extract and validate inputs
         $job_ref = sanitise_input($_POST['job_ref'] ?? '');
         if (empty($job_ref)) {
             $errors[] = "Job Reference is required.";
         }
 
         $first_name = sanitise_input($_POST['first_name'] ?? '');
-        if (empty($first_name) || !preg_match("/^[A-Za-z]{1,20}$/", $first_name)) {
-            $errors[] = "First Name is required and must contain only alphabetic characters with a max length of 20.";
+        if (empty($first_name) || !preg_match("/^[A-Za-z\s'-]{1,20}$/", $first_name)) {
+            $errors[] = "First Name is required and must contain only letters (max 20).";
         }
 
         $last_name = sanitise_input($_POST['last_name'] ?? '');
-        if (empty($last_name) || !preg_match("/^[A-Za-z]{1,20}$/", $last_name)) {
-            $errors[] = "Last Name is required and must contain only alphabetic characters with a max length of 20.";
+        if (empty($last_name) || !preg_match("/^[A-Za-z\s'-]{1,20}$/", $last_name)) {
+            $errors[] = "Last Name is required and must contain only letters (max 20).";
         }
 
         $dob = sanitise_input($_POST['dob'] ?? '');
@@ -96,25 +128,34 @@
         }
 
         $phone = sanitise_input($_POST['phone'] ?? '');
-        if (empty($phone)) {
-            $errors[] = "Phone Number is required.";
-        } elseif (!preg_match('/^[0-9\s]{8,12}$/', $phone)) {
-            $errors[] = "Phone Number must be 8 to 12 digits or spaces only.";
+
+        if (!preg_match("/^[0-9\s]+$/", $phone)) {
+            $errors[] = "Phone Number can only contain digits and spaces.";
+        } else {
+            // Count digits only (ignore spaces)
+            $digit_count = strlen(str_replace(' ', '', $phone));
+            if ($digit_count < 8 || $digit_count > 12) {
+                $errors[] = "Phone Number must contain between 8 and 12 digits.";
+            }
         }
+
 
         $email = sanitise_input($_POST['email'] ?? '');
         if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors[] = "A valid Email Address is required.";
+            $errors[] = "Valid Email Address is required.";
         }
 
         $street_address = sanitise_input($_POST['street_address'] ?? '');
-        if (empty($street_address) || !preg_match("/^[A-Za-z0-9\s,.'-]{1,100}$/", $street_address)) {
-            $errors[] = "Street Address is required and must be a valid address (e.g., Unit 1, 123 Main St).";
+        if (empty($street_address) || !preg_match("/^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{5,40}$/", $street_address)) {
+            $errors[] = "Valid Street Address required (max 40 characters).";
         }
 
+
+
+
         $suburb_town = sanitise_input($_POST['suburb_town'] ?? '');
-        if (empty($suburb_town) || !preg_match("/^[A-Za-z\s]{1,40}$/", $suburb_town)) {
-            $errors[] = "Suburb/Town is required and must contain only alphabetic characters with a max length of 40.";
+        if (empty($suburb_town) || !preg_match("/^[A-Za-z\s.\'\-]{2,40}$/", $suburb_town)) {
+            $errors[] = "Valid Suburb/Town required (max 40 letters).";
         }
 
         $state = sanitise_input($_POST['state'] ?? '');
@@ -123,8 +164,10 @@
         }
 
         $postcode = sanitise_input($_POST['postcode'] ?? '');
-        if (empty($postcode) || !preg_match("/^(0[2-9]\d{2}|[1-7]\d{3}|8\d{3}|9\d{3})$/", $postcode)) {
-            $errors[] = "A valid Postcode is required.";
+        if (empty($postcode) || !preg_match("/^\d{4}$/", $postcode)) {
+            $errors[] = "A valid 4-digit Postcode is required.";
+        } elseif (!empty($state) && !is_postcode_valid_for_state($postcode, $state)) {
+            $errors[] = "Postcode does not match the selected state.";
         }
 
         $skills = $_POST['skills'] ?? [];
@@ -134,24 +177,22 @@
         $skill4 = sanitise_input($skills[3] ?? '');
         $skill5 = sanitise_input($skills[4] ?? '');
         $skill6 = sanitise_input($skills[5] ?? '');
-
         $other_skills_text = sanitise_input($_POST['other_skills_text'] ?? '');
-
         $status = 'New';
 
-        // If errors, display them
+        $_SESSION['old_inputs'] = $_POST;
+
         if (count($errors) > 0) {
-            $fixedFooter = false;
-            echo "<h2 class='errorHeading'>Unable to submit application. Please correct the following errors:</h2>";
+            echo "<h2 class='errorHeading'>Unable to submit application. Please fix the following errors:</h2>";
             foreach ($errors as $error) {
                 echo "<p class='error'>" . htmlspecialchars($error) . "</p>";
             }
             echo "<h2 id='GoBackError'><a href='" . htmlspecialchars($_SERVER['HTTP_REFERER'] ?? 'apply.php') . "'>Go back and correct the errors</a></h2>";
+            exit();
         } else {
-            // Insert into database
             $stmt = $conn->prepare("INSERT INTO EOI 
-            (job_ref, first_name, last_name, dob, gender, street_address, suburb_town, state, postcode, email, phone, skill1, skill2, skill3, skill4, skill5, skill6, other_skills, status, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
+        (job_ref, first_name, last_name, dob, gender, street_address, suburb_town, state, postcode, email, phone, skill1, skill2, skill3, skill4, skill5, skill6, other_skills, status, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
 
             $stmt->bind_param(
                 "sssssssssssssssssss",
@@ -184,28 +225,24 @@
 
             $stmt->close();
             $conn->close();
-
-            // Show success message if insert succeeded
-            if ($eoi_number) {
-                ?>
-                <div class="success">
-                    <h1 class="success">Application Submitted Successfully</h1>
-                    <p>Thank you, <?= htmlspecialchars($first_name) ?>         <?= htmlspecialchars($last_name) ?>.</p>
-                    <p>Your Expression of Interest number is: <strong><?= htmlspecialchars($eoi_number) ?></strong></p>
-                    <p>We will review your application and get back to you soon.</p>
-                    <p>You may now <a href="index.php">return to homepage</a> or <a href="apply.php">submit another
-                            application</a>.
-                    </p>
-                </div>
-                <?php
-            } else {
-                // Insert failed without error message shown above
-                echo "<p class='error'>There was a problem with your submission. Please try again.</p>";
-                echo "<p><a href='apply.php'>Return to the application form</a></p>";
-            }
         }
         ?>
+        <?php if ($eoi_number): ?>
+            <div class="success">
+                <h1 class="success">Application Submitted Successfully</h1>
+                <p>Thank you, <?= htmlspecialchars($first_name) ?>     <?= htmlspecialchars($last_name) ?>.</p>
+                <p>Your Expression of Interest number is: <strong><?= htmlspecialchars($eoi_number) ?></strong></p>
+                <p>We will review your application and get back to you soon.</p>
+                <p>You may now <a href="index.php">return to homepage</a> or <a href="apply.php">submit another
+                        application</a>.</p>
+            </div>
+        <?php else: ?>
+            <p class="error">There was a problem with your submission. Please try again.</p>
+            <p><a href="apply.php">Return to the application form</a></p>
+        <?php endif; ?>
+
     </div>
-    </body>
     <?php include 'footer.inc'; ?>
+</body>
+
 </html>
