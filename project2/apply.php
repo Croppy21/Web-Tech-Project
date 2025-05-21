@@ -215,7 +215,7 @@ if ($conn->connect_error) {
 					<br>
 					<label>
 						<input class="apply-input" type="checkbox" id="skill4" name="skills[]"
-							value="Work proficiently in a team environment" <?= checked('skills', 'Work proficiently in a team environnment', $old_inputs); ?>>
+							value="Work proficiently in a team environment" <?= checked('skills', 'Work proficiently in a team environment', $old_inputs); ?>>
 						Work proficiently in a team environment
 					</label>
 					<br>
