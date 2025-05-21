@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 20, 2025 at 01:06 PM
+-- Generation Time: May 21, 2025 at 12:16 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,31 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `cmaa_db`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `employees`
---
-
-CREATE TABLE `employees` (
-  `id` int(11) NOT NULL,
-  `first_name` varchar(50) NOT NULL,
-  `last_name` varchar(50) NOT NULL,
-  `stat` varchar(20) NOT NULL,
-  `email` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `employees`
---
-
-INSERT INTO `employees` (`id`, `first_name`, `last_name`, `stat`, `email`) VALUES
-(1, 'test', 'test', 'management', 'test@atcm.com'),
-(2, 'Asha', 'Burdack', 'general', 'asha.b@atcm.com'),
-(3, 'Aaron', 'Dimovski', 'management', 'aaron.d@atcm.com'),
-(4, 'Campbell', 'Leishman', 'management', 'campbell.l@atcm.com'),
-(5, 'Mack', 'Cropman', 'management', 'mack.c@atcm.com');
 
 -- --------------------------------------------------------
 
@@ -83,7 +58,7 @@ CREATE TABLE `eoi` (
 INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `street_address`, `suburb_town`, `state`, `postcode`, `email`, `phone`, `skill1`, `skill2`, `skill3`, `skill4`, `skill5`, `skill6`, `other_skills`, `status`, `created_at`) VALUES
 (3, 'ATCM2', 'Charles', 'Croissant', '2003-12-03', 'Other', 'Flat 4, Palm Road', 'Brighton East', 'VIC', '3187', 'CCroissant@gmail.com', '0498749668', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Strong communication skills, including verbal and ', 'Work proficientlly in a team envirnoment', 'Attention to detail', 'Professional organisational skills', 'ANother test', 'Final', '2025-05-14 05:21:14'),
 (4, 'ATCM2', 'Jess', 'Blackman', '2005-08-11', 'Female', '31 Sooner Street', 'Brighton East', 'VIC', '3187', 'JBlackMan@gmail.com', '0464830995', 'Strong communication skills, including verbal and ', 'Attention to detail', 'Professional organisational skills', 'Other', '', '', 'cheese.', 'Current', '2025-05-15 01:56:23'),
-(5, 'ATCM2', 'Walter', 'Whte', '1996-06-14', 'Male', '248 Old Prospect Rd', 'Brighton East', 'NSW', '2145', 'TheDanger@gmail.com', '0296310688', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Attention to detail', 'Professional organisational skills', 'Other', '', 'Excellent chemist.', 'Final', '2025-05-15 02:09:16');
+(5, 'ATCM2', 'Walter', 'Whte', '1996-06-14', 'Male', '248 Old Prospect Rd', 'Brighton East', 'NSW', '2145', 'TheDanger@gmail.com', '0296310688', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Attention to detail', 'Professional organisational skills', 'Other', '', 'Excellent chemist.', 'New', '2025-05-15 02:09:16');
 
 -- --------------------------------------------------------
 
@@ -118,18 +93,22 @@ INSERT INTO `jobs` (`title`, `job_ref_no`, `company`, `location`, `salary`, `des
 --
 
 CREATE TABLE `managers` (
-  `username` varchar(50) NOT NULL,
-  `email` varchar(50) NOT NULL,
-  `password` varchar(50) NOT NULL,
-  `admin` tinyint(1) NOT NULL DEFAULT 0
+  `manager_id` int(11) NOT NULL,
+  `email` varchar(60) NOT NULL,
+  `admin` tinyint(1) NOT NULL DEFAULT 0,
+  `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `managers`
 --
 
-INSERT INTO `managers` (`username`, `email`, `password`, `admin`) VALUES
-('testmanager', 'testmanager@testing.com', 'securepassword', 1);
+INSERT INTO `managers` (`manager_id`, `email`, `admin`, `password`) VALUES
+(86, 'admin@atcm.com', 1, '$2y$10$rLyx552jC32caEiGeiURk.mLqM8NMaHAH2SvusY8WM8v8nGfPEv1q'),
+(87, 'campbell.l@atcm.com', 0, '$2y$10$OGGwTjQsWsxjoQ5NTwUxher6Rm9JPx.3E.fiil0Wk.ZNh53a2ZdiC'),
+(88, 'aaron.d@atcm.com', 0, '$2y$10$j3NgWKtno6xDPmbUFjqQhuc9VEhK0IIB8NhlPC2OKCEBOjsi723Cq'),
+(89, 'asha.b@atcm.com', 0, '$2y$10$.QlP0pCaF6M2qM5mP9EyfurOaktTl6to3uHzBf49QdRFcmNs5ECP6'),
+(90, 'mack.c@atcm.com', 0, '$2y$10$oROvgaIVMvBhNIrmsr1WAe0DCXhewJbsFrO0MnCPg.dJPB17NYHJ6');
 
 --
 -- Indexes for dumped tables
@@ -151,7 +130,8 @@ ALTER TABLE `jobs`
 -- Indexes for table `managers`
 --
 ALTER TABLE `managers`
-  ADD PRIMARY KEY (`username`);
+  ADD PRIMARY KEY (`manager_id`),
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -168,6 +148,12 @@ ALTER TABLE `eoi`
 --
 ALTER TABLE `jobs`
   MODIFY `job_ref_no` tinyint(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `managers`
+--
+ALTER TABLE `managers`
+  MODIFY `manager_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

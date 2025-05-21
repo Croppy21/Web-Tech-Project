@@ -19,7 +19,7 @@
 		session_start();
 		require_once "settings.php";
 		
-		if(!isset($_SESSION['username'])) {
+		if(!isset($_SESSION['manager_id'])) {
 			header('Location:login.php');
 			exit;
     	}
@@ -134,20 +134,17 @@
 			<input type="hidden" name="request" value="delete">
 		</form>
 		<hr>
-
-		<a hreflang='en' target='_self' title='To Management Login' href='login.php'>Login with a different account</a>
-		<br>
 		<?php
 			$conn = mysqli_connect($host, $user, $pwd, $sql_db);
 			if(!$conn){
 				die("Database connection failed: " . mysqli_connect_error);
 			}
-			$username = $_SESSION['username'];
-			$query = "SELECT * FROM managers WHERE username = '$username'";
+			$manager_id = $_SESSION['manager_id'];
+			$query = "SELECT * FROM managers WHERE manager_id = '$manager_id'";
 			$result = mysqli_query($conn, $query);
 			$person = mysqli_fetch_assoc($result);
 			if($person['admin'] == '1'){ 
-				echo "<a hreflang='en' target='_self' title='To Management Registration' href='register.php'>Register new manager</a><br>"; 
+				echo "<a hreflang='en' target='_self' title='To Management Registration' href='admin_manage.php'>Register new manager</a><br>"; 
 			} 
 			mysqli_close($conn);
 		?>
@@ -170,7 +167,7 @@
 						break;
 
 					case "view-by-position":
-						if (isValidInput($_POST['view-reference'])) {
+						if (!empty($_POST['view-reference'])) {
 							$reference = mysqli_real_escape_string($dbconn, $_POST['view-reference']);
 							$query = "SELECT * FROM eoi WHERE job_ref = '$reference'" . generate_sort_query($sort_col, $sort_asc);
 							
@@ -179,9 +176,9 @@
 						break;
 
 					case "search-applicant":
-						if (isValidInput($_POST['fname']) or isValidInput($_POST['lname']))  {
-							$fname = (isValidInput($_POST['fname'])) ? mysqli_real_escape_string($dbconn, $_POST['fname']) : NULL;
-							$lname = (isValidInput($_POST['lname'])) ? mysqli_real_escape_string($dbconn, $_POST['lname']) : NULL;
+						if (!empty($_POST['fname']) or !empty($_POST['lname']))  {
+							$fname = (!empty($_POST['fname'])) ? mysqli_real_escape_string($dbconn, $_POST['fname']) : NULL;
+							$lname = (!empty($_POST['lname'])) ? mysqli_real_escape_string($dbconn, $_POST['lname']) : NULL;
 							
 							$fname_query = $fname ? "first_name = '$fname'" : NULL;
 							$lname_query = $lname ? "last_name = '$lname'" : NULL;
@@ -196,7 +193,7 @@
 						break;
 
 					case "change-status":
-						if (isValidInput($_POST['eoi-id']) and isValidInput($_POST['new-status'])) {
+						if (!empty($_POST['eoi-id']) and !empty($_POST['new-status'])) {
 							$eoi_id = mysqli_real_escape_string($dbconn, $_POST['eoi-id']);
 							$new_status = mysqli_real_escape_string($dbconn, $_POST['new-status']);
 							if (!(in_array($new_status, ["New", "Current", "Final"]))) {
@@ -211,7 +208,7 @@
 						break;
 
 					case "delete":
-						if (isValidInput($_POST['del-reference'])) {
+						if (!empty($_POST['del-reference'])) {
 							$reference = mysqli_real_escape_string($dbconn, $_POST['del-reference']);
 							$query = "DELETE FROM eoi WHERE job_ref = '$reference'";
 							$result = mysqli_query($dbconn, $query);
@@ -248,22 +245,6 @@
 			
 		} else {
 			echo "<p>Unable to connect to DB</p>";
-		}
-
-		function isValidInput($input) {
-			if (isset($input)) {
-				if (is_string($input)) {
-					if ($input != "") {
-						return TRUE;
-					} else {
-						return FALSE;
-					}
-				} else {
-					return TRUE;
-				}
-			} else {
-				return FALSE;
-			}
 		}
 		
 		function generate_sort_query($sort_col, $sort_asc) {
@@ -314,9 +295,9 @@
 							if ($i == $sort_col) {
 								// Check which way to sort
 								if ($sort_asc) {
-									echo "▼";
-								} else {
 									echo "▲";
+								} else {
+									echo "▼";
 								}
 							} else {
 								echo "▬";

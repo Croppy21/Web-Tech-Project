@@ -948,7 +948,9 @@ table#about-table tbody tr:nth-child(11) {
 }
 
 #manage-aside input[type="text"],
-#manage-aside select {
+#manage-aside select,
+#manage-aside input[type="password"],
+#manage-aside input[type="checkbox"] {
 	margin-bottom: 0.5rem;
 	margin-left: 1rem;
 }
@@ -1014,6 +1016,21 @@ table#about-table tbody tr:nth-child(11) {
 #eoi-table th {
 	background-color: #224e2c;
 	border: black 1.5px solid;
+}
+
+
+.delete-sym {
+	color: red;
+	font-weight: 400;
+	background: none;
+	border: none;
+	font-size: 1.5rem;
+	transition: all 0.2s;
+}
+
+.delete-sym:hover {
+	text-decoration: underline;
+	font-weight: 600;
 }
 
 .manage-btn {

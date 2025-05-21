@@ -4,47 +4,50 @@
 
     $conn = mysqli_connect($host, $user, $pwd, $sql_db);
     if(!$conn){
-        die("Database connection failed: " . mysqli_connect_error);
+        die("Something went wrong! Try again later.");
     }
 
     function clean_input($data) {
-    $data = trim($data);
-    $data = stripslashes($data);
-    $data = htmlspecialchars($data);
+		$data = trim($data);
+		$data = stripslashes($data);
+		$data = htmlspecialchars($data);
     return $data;
     }
 
-    $errors = [];
+    $error = "";
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        unset($_SESSION['username']);
+
+        unset($_SESSION['manager_id']);
         unset($_SESSION['success_msg']);
-        $username = clean_input($_POST['username']);
-        $password = clean_input($_POST['password']);
+        $email = $_POST['email'];
+        // $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+		$password = $_POST['password'];
 
-        if (empty($username)) {
-            $errors[] = "Username is empty";
-        }
 
-        if (empty($password)) {
-            $errors[] = "Password is empty";
-        }
+		$stmt = $conn->prepare("SELECT * FROM managers WHERE email = ?");
+		$stmt->bind_param("s", $email);
+		$stmt->execute();
+		$result = $stmt->get_result();
 
-        if (count($errors) == 0) {
-            $query = "SELECT * FROM managers WHERE username = '$username' AND password = '$password'";
-            $result = mysqli_query($conn, $query);
-            $person = mysqli_fetch_assoc($result);
-            if ($person['username'] == $username){
-                $_SESSION['username'] = $person['username'];
-                header('Location:manage.php');
-                exit;
-            } else {
-                $errors[] = "Incorrect username or password";
-            }
-        }
+		if (!$result) {
+			$error = "Incorrect email or password";
+		} else {
+			$user = mysqli_fetch_assoc($result);
+			$error = "EMAIL: " . $user['email'];
+			if (password_verify($password, $user['password'])) {
+				$_SESSION['manager_id'] = $user['manager_id'];
+				header('Location:manage.php');
+				mysqli_close($conn);
+				exit;
+			} else {
+				$error = "Incorrect email or password";
+			}
+		}
+	
 
-        if (count($errors) > 0) {
-            $_SESSION['login_errors'] = $errors;
+        if ($error != "") {
+            $_SESSION['login_error'] = $error;
             header('Location:login.php');
             exit;
         }

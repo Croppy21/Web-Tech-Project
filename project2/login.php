@@ -27,8 +27,8 @@
             <h3>Please login to access ATCM management</h3>
 
             <form action="process_login.php" method="post">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" required>
+                <label for="email">Email:</label>
+                <input type="text" id="username" name="email" required>
                 <br>
                 <label for="password">Password:</label>
                 <input type="password" id="password" name="password" required>
@@ -37,16 +37,9 @@
             </form>
 
             <?php
-                if(isset($_SESSION['login_errors'])) {
-                    $errors = $_SESSION['login_errors'];
-                    if (count($errors) > 0) {
-                        echo "<ul>";
-                        for ($i = count($errors) - 1; $i >= 0; $i--) {
-                            echo "<li>" . $errors[$i] . "</li>";
-                        }
-                        echo "</ul>";
-                        unset($_SESSION['login_errors']);
-                    }
+                if(isset($_SESSION['login_error'])) {
+                    $error = $_SESSION['login_error'];
+                    echo "<p class='error'>" . $error . "</p>";
                 }
             ?>
         </main>
