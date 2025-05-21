@@ -9,21 +9,19 @@ if (isset($_GET['clear'])) {
 
 $old_inputs = $_SESSION['old_inputs'] ?? [];
 
-function old($key, $default = '')
+function old($key, $old_inputs, $default = '')
 {
-	global $old_inputs;
 	if (isset($old_inputs[$key])) {
 		if (is_array($old_inputs[$key])) {
-			return $old_inputs[$key];  // for arrays like skills
+			return $old_inputs[$key];
 		}
 		return htmlspecialchars($old_inputs[$key]);
 	}
 	return $default;
 }
 
-function checked($key, $value)
+function checked($key, $value, $old_inputs)
 {
-	global $old_inputs;
 	if (isset($old_inputs[$key])) {
 		if (is_array($old_inputs[$key])) {
 			return in_array($value, $old_inputs[$key]) ? 'checked' : '';
@@ -34,13 +32,43 @@ function checked($key, $value)
 	return '';
 }
 
-function selected($key, $value)
+function selected($key, $value, $old_inputs)
 {
-	global $old_inputs;
 	if (isset($old_inputs[$key]) && $old_inputs[$key] === $value) {
 		return 'selected';
 	}
 	return '';
+}
+
+
+
+require_once 'settings.php';
+
+$job_references_display_values = [];
+
+// Establish database connection
+$conn = new mysqli($host, $user, $pwd, $sql_db);
+
+// Check connection
+if ($conn->connect_error) {
+	error_log("Connection failed: " . $conn->connect_error);
+	$job_ref_error = "Could not load job references. Please try again later.";
+} else {
+	// Query to fetch job references from the 'jobs' table
+	$sql = "SELECT job_ref_no FROM jobs ORDER BY job_ref_no ASC";
+	$result = $conn->query($sql);
+
+	if ($result) {
+		while ($row = $result->fetch_assoc()) {
+			$full_job_ref = "ATCM" . $row['job_ref_no'];
+			$job_references_display_values[] = htmlspecialchars($full_job_ref);
+		}
+		$result->free();
+	} else {
+		error_log("Error fetching job references: " . $conn->error);
+		$job_ref_error = "Error fetching job references. Please contact support.";
+	}
+	$conn->close(); // Close the database connection
 }
 ?>
 
@@ -74,10 +102,14 @@ function selected($key, $value)
 					<p>Please select valid option below</p>
 					<label for="job_ref">Job Reference Number:</label>
 					<select id="job_ref" name="job_ref" required>
-						<option value="" disabled <?php echo old('job_ref') === '' ? 'selected' : ''; ?>>-- Please Select
-							--</option>
-						<option value="ATCM1" <?php echo selected('job_ref', 'ATCM1'); ?>>ATCM1</option>
-						<option value="ATCM2" <?php echo selected('job_ref', 'ATCM2'); ?>>ATCM2</option>
+						<option value="" disabled <?= old('job_ref', $old_inputs) === '' ? 'selected' : ''; ?>>-- Please
+							Select --</option>
+						<?php
+						// Loop through the array of fully prefixed job references (e.g., "ATCM1").
+						foreach ($job_references_display_values as $full_ref) {
+							echo "<option value=\"{$full_ref}\" " . selected('job_ref', $full_ref, $old_inputs) . ">{$full_ref}</option>";
+						}
+						?>
 					</select>
 				</fieldset>
 
@@ -87,35 +119,38 @@ function selected($key, $value)
 					<label for="first_name">First Name:</label>
 					<input class="apply-input" type="text" id="first_name" name="first_name"
 						pattern="[A-Za-z\s'-]{1,20}" maxlength="20" required title="Max 20 alphabetic characters"
-						value="<?php echo old('first_name'); ?>">
+						value="<?= old('first_name', $old_inputs) ?>">
 					<br><br>
 
 					<label for="last_name">Last Name:</label>
 					<input class="apply-input" type="text" id="last_name" name="last_name" pattern="[A-Za-z\s'-]{1,20}"
 						maxlength="20" required title="Max 20 alphabetic characters"
-						value="<?php echo old('last_name'); ?>">
+						value="<?= old('last_name', $old_inputs) ?>">
 					<br><br>
 
 					<label for="dob">Date of Birth:</label>
-					<input type="date" id="dob" name="dob" required value="<?php echo old('dob'); ?>" />
+					<input type="date" id="dob" name="dob" required value="<?= old('dob', $old_inputs) ?>">
 					<br><br>
 
 					<fieldset id="Gender">
 						<legend>Gender:</legend>
-						<label><input class="apply-input" type="radio" name="gender" value="Male" required <?php echo checked('gender', 'Male'); ?>> Male</label>
-						<label><input class="apply-input" type="radio" name="gender" value="Female" <?php echo checked('gender', 'Female'); ?>> Female</label>
-						<label><input class="apply-input" type="radio" name="gender" value="Other" <?php echo checked('gender', 'Other'); ?>> Other</label>
+						<label class="RadioGender"><input class="apply-input" type="radio" name="gender" value="Male"
+								required <?= checked('gender', 'Male', $old_inputs); ?>> Male</label>
+						<label class="RadioGender"><input class="apply-input" type="radio" name="gender" value="Female"
+								<?= checked('gender', 'Female', $old_inputs); ?>> Female</label>
+						<label class="RadioGender"><input class="apply-input" type="radio" name="gender" value="Other"
+								<?= checked('gender', 'Other', $old_inputs); ?>> Other</label>
 					</fieldset>
 
 					<label for="phone">Phone Number:</label>
-					<input type="tel" id="phone" name="phone" pattern="(\d\s*){8,12}" required
+					<input class="apply-input" type="tel" id="phone" name="phone" pattern="(\d\s*){8,12}" required
 						title="Enter a phone number with 8 to 12 digits and optional spaces"
-						value="<?php echo old('phone'); ?>"><br>
+						value="<?= old('phone', $old_inputs) ?>"><br>
 
 
 					<label for="email">Email Address:</label>
 					<input class="apply-input" type="email" id="email" name="email" required maxlength="50"
-						title="must be a valid email address" value="<?php echo old('email'); ?>">
+						title="must be a valid email address" value="<?= old('email', $old_inputs) ?>">
 				</fieldset>
 
 				<br>
@@ -127,34 +162,34 @@ function selected($key, $value)
 					<input class="apply-input" type="text" id="street_address" name="street_address" maxlength="40"
 						required pattern="^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{5,40}$"
 						title="Must be a valid street address, such as Unit 1, 123 Main St or Flat 5/456 Elm Rd"
-						value="<?php echo old('street_address'); ?>">
+						value="<?= old('street_address', $old_inputs); ?>">
 					<br><br>
 
 
 					<label for="suburb_town">Suburb/Town:</label>
 					<input class="apply-input" type="text" id="suburb_town" name="suburb_town" maxlength="40"
 						pattern="[A-Za-z ]{1,40}" required title="Max 40 alphabetic characters"
-						value="<?php echo old('suburb_town'); ?>">
+						value="<?= old('suburb_town', $old_inputs); ?>">
 					<br>
 
 					<label for="state">State:</label>
 					<select id="state" name="state" required>
-						<option value="" disabled <?php echo old('state') === '' ? 'selected' : ''; ?>>-- Please Select --
-						</option>
-						<option value="VIC" <?php echo selected('state', 'VIC'); ?>>VIC</option>
-						<option value="NSW" <?php echo selected('state', 'NSW'); ?>>NSW</option>
-						<option value="QLD" <?php echo selected('state', 'QLD'); ?>>QLD</option>
-						<option value="NT" <?php echo selected('state', 'NT'); ?>>NT</option>
-						<option value="WA" <?php echo selected('state', 'WA'); ?>>WA</option>
-						<option value="SA" <?php echo selected('state', 'SA'); ?>>SA</option>
-						<option value="TAS" <?php echo selected('state', 'TAS'); ?>>TAS</option>
-						<option value="ACT" <?php echo selected('state', 'ACT'); ?>>ACT</option>
+						<option value="" disabled <?= old('state', $old_inputs) === '' ? 'selected' : ''; ?>>-- Please
+							Select --</option>
+						<option value="VIC" <?= selected('state', 'VIC', $old_inputs); ?>>VIC</option>
+						<option value="NSW" <?= selected('state', 'NSW', $old_inputs); ?>>NSW</option>
+						<option value="QLD" <?= selected('state', 'QLD', $old_inputs); ?>>QLD</option>
+						<option value="NT" <?= selected('state', 'NT', $old_inputs); ?>>NT</option>
+						<option value="WA" <?= selected('state', 'WA', $old_inputs); ?>>WA</option>
+						<option value="SA" <?= selected('state', 'SA', $old_inputs); ?>>SA</option>
+						<option value="TAS" <?= selected('state', 'TAS', $old_inputs); ?>>TAS</option>
+						<option value="ACT" <?= selected('state', 'ACT', $old_inputs); ?>>ACT</option>
 					</select>
 					<br>
 
 					<label for="postcode">Postcode:</label>
 					<input class="apply-input" type="text" id="postcode" name="postcode" maxlength="4" required
-						title="4 digits, valid postcode" pattern="\d{4}" value="<?php echo old('postcode'); ?>">
+						title="4 digits, valid postcode" pattern="\d{4}" value="<?= old('postcode', $old_inputs); ?>">
 					<br>
 				</fieldset>
 
@@ -162,45 +197,46 @@ function selected($key, $value)
 					<legend>Skills:</legend>
 					<label>
 						<input class="apply-input" type="checkbox" id="skill1" name="skills[]"
-							value="Excellent problem-solving skills" <?php echo checked('skills', 'Excellent problem-solving skills'); ?>>
+							value="Excellent problem-solving skills" <?= checked('skills', 'Excellent problem-solving skills', $old_inputs); ?>>
 						Excellent problem-solving skills
 					</label>
 					<br>
 					<label>
 						<input class="apply-input" type="checkbox" id="skill2" name="skills[]"
-							value="Ability to manage various projects and tasks simultaneously" <?php echo checked('skills', 'Ability to manage various projects and tasks simultaneously'); ?>>
+							value="Ability to manage various projects and tasks simultaneously" <?= checked('skills', 'Ability to manage various projects and tasks simultaneously', $old_inputs); ?>>
 						Ability to manage various projects and tasks simultaneously
 					</label>
 					<br>
 					<label>
 						<input class="apply-input" type="checkbox" id="skill3" name="skills[]"
-							value="Strong communication skills, including verbal and written" <?php echo checked('skills', 'Strong communication skills, including verbal and written'); ?>>
+							value="Strong communication skills, including verbal and written" <?= checked('skills', 'Strong communication skills, including verbal and written', $old_inputs); ?>>
 						Strong communication skills, including verbal and written
 					</label>
 					<br>
 					<label>
 						<input class="apply-input" type="checkbox" id="skill4" name="skills[]"
-							value="Work proficientlly in a team envirnoment" <?php echo checked('skills', 'Work proficientlly in a team envirnoment'); ?>>
-						Work proficientlly in a team environment
+							value="Work proficiently in a team environment" <?= checked('skills', 'Work proficiently in a team environnment', $old_inputs); ?>>
+						Work proficiently in a team environment
 					</label>
 					<br>
 					<label>
 						<input class="apply-input" type="checkbox" id="skill5" name="skills[]"
-							value="Attention to detail" <?php echo checked('skills', 'Attention to detail'); ?>>
+							value="Attention to detail" <?= checked('skills', 'Attention to detail', $old_inputs); ?>>
 						Attention to detail
 					</label>
 					<br>
 					<label>
 						<input class="apply-input" type="checkbox" id="skill6" name="skills[]"
-							value="Professional organisational skills" <?php echo checked('skills', 'Professional organisational skills'); ?>>
+							value="Professional organisational skills" <?= checked('skills', 'Professional organisational skills', $old_inputs); ?>>
 						Professional organisational skills
 					</label>
 					<br>
-					<input class="apply-input" type="checkbox" id="other_skills" name="skills[]" value="Other" <?php echo checked('skills', 'Other'); ?>>
+					<input class="apply-input" type="checkbox" id="other_skills" name="skills[]" value="Other"
+						<?= checked('skills', 'Other', $old_inputs); ?>>
 					<label for="other_skills">Other skills:</label>
 					<label for="other_skills_text">select to open</label>
 					<textarea id="other_skills_text" name="other_skills_text" rows="4" cols="50"
-						placeholder="Please describe your other skills here if applicable."><?php echo old('other_skills_text'); ?></textarea>
+						placeholder="Please describe your other skills here if applicable."><?= old('other_skills_text', $old_inputs); ?></textarea>
 				</fieldset>
 
 				<br>

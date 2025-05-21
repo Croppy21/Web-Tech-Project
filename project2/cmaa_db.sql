@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 20, 2025 at 01:06 PM
+-- Generation Time: May 21, 2025 at 06:37 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -81,9 +81,13 @@ CREATE TABLE `eoi` (
 --
 
 INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `street_address`, `suburb_town`, `state`, `postcode`, `email`, `phone`, `skill1`, `skill2`, `skill3`, `skill4`, `skill5`, `skill6`, `other_skills`, `status`, `created_at`) VALUES
-(3, 'ATCM2', 'Charles', 'Croissant', '2003-12-03', 'Other', 'Flat 4, Palm Road', 'Brighton East', 'VIC', '3187', 'CCroissant@gmail.com', '0498749668', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Strong communication skills, including verbal and ', 'Work proficientlly in a team envirnoment', 'Attention to detail', 'Professional organisational skills', 'ANother test', 'Final', '2025-05-14 05:21:14'),
+(3, 'ATCM2', 'Charles', 'Croissant', '2003-12-03', 'Other', 'Flat 4, Palm Road', 'Brighton East', 'VIC', '3187', 'CCroissant@gmail.com', '0498749668', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Strong communication skills, including verbal and ', 'Work proficiently in a team environment', 'Attention to detail', 'Professional organisational skills', 'ANother test', 'Final', '2025-05-14 05:21:14'),
 (4, 'ATCM2', 'Jess', 'Blackman', '2005-08-11', 'Female', '31 Sooner Street', 'Brighton East', 'VIC', '3187', 'JBlackMan@gmail.com', '0464830995', 'Strong communication skills, including verbal and ', 'Attention to detail', 'Professional organisational skills', 'Other', '', '', 'cheese.', 'Current', '2025-05-15 01:56:23'),
-(5, 'ATCM2', 'Walter', 'Whte', '1996-06-14', 'Male', '248 Old Prospect Rd', 'Brighton East', 'NSW', '2145', 'TheDanger@gmail.com', '0296310688', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Attention to detail', 'Professional organisational skills', 'Other', '', 'Excellent chemist.', 'Final', '2025-05-15 02:09:16');
+(5, 'ATCM2', 'Walter', 'Whte', '1996-06-14', 'Male', '248 Old Prospect Rd', 'Brighton East', 'NSW', '2145', 'TheDanger@gmail.com', '0296310688', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Attention to detail', 'Professional organisational skills', 'Other', '', 'Excellent chemist.', 'Final', '2025-05-15 02:09:16'),
+(7, 'ATCM1', 'eeee', 'mmmm', '2025-05-21', 'Female', '1 O\'black road', 'St\' cheese', 'VIC', '3333', 'pyy@gmail.com', '0475 864 457', '', '', '', '', '', '', '', 'New', '2025-05-21 02:56:21'),
+(8, 'ATCM1', 'eeee', 'mmmm', '2025-05-21', 'Female', '1 O\'black road', 'St\' cheese', 'VIC', '3333', 'pyy@gmail.com', '0475 864 457', '', '', '', '', '', '', '', 'New', '2025-05-21 02:56:42'),
+(9, 'ATCM1', 'ffff', 'Blackman', '2025-05-08', 'Male', '1 O\'black road', 'nnnnn rod', 'VIC', '3000', 'pyy@gmail.com', '0588 004 334', 'Excellent problem-solving skills', 'Strong communication skills, including verbal and written', 'Work proficiently in a team environment', 'Other', '', '', 'tesdt', 'New', '2025-05-21 04:10:47'),
+(10, 'ATCM2', 'bob', 'daBuilder', '2025-05-01', 'Male', 'Flat 5, 456 Elm Rd', 'St\' cheese', 'SA', '5111', 'bob@gmail.com', '0464 770 226', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simultaneously', 'Strong communication skills, including verbal and written', 'Professional organisational skills', '', '', '', 'New', '2025-05-21 04:19:13');
 
 -- --------------------------------------------------------
 
@@ -108,7 +112,7 @@ CREATE TABLE `jobs` (
 --
 
 INSERT INTO `jobs` (`title`, `job_ref_no`, `company`, `location`, `salary`, `description`, `responsibilities`, `qualifications`, `skills`) VALUES
-('Network Administrator', 1, 'AusTech Computing and Manufacturing', 'On Site', '90k-100k yearly est.', 'A Network Administator positon involves the configuration and handling of operational systems with various network infrastructure. This role is responsible for managing on-premise tasks and contributing to a secure online enviroment. The Network Adminsitrator will also be in commuincation with various other positions or teams and lead collaboration in various technolgoical infrastcture projects. You will report to the IT Operations Manager.', 'Network Management; Security Responsibilites; Maintaing Cloud infrastcture; Documentation; Troubleshooting', '5+ Years of experience in system adminsitrations fields with expertise in network infrastutrue and cloud services; Proficient in Windows Sever enviroments; Strong knowledge of virtualization technologies (Hyper-V); Experience with cloud platforms (AWS); Networking knowledge (TCP/IP, DNS, DHCP, VPN, VLANs, firewalls); Experience in scripting languages (e.g., PowerShell, Bash); Knowledge of IT security standards and best practices (e.g., firewalls, intrusion detection encryption)', 'Excellent problem-solving skills; Ability to manage various projects and tasks simultaneously; Strong communication skills, including verbal and written; Work proficientlly in a team enviroment; Attention to detail; Professional organisational skills'),
+('Network Administrator', 1, 'AusTech Computing and Manufacturing', 'On Site', '90k-100k yearly est.', 'A Network Administator positon involves the configuration and handling of operational systems with various network infrastructure. This role is responsible for managing on-premise tasks and contributing to a secure online enviroment. The Network Adminsitrator will also be in commuincation with various other positions or teams and lead collaboration in various technolgoical infrastcture projects. You will report to the IT Operations Manager.', 'Network Management; Security Responsibilites; Maintaing Cloud infrastcture; Documentation; Troubleshooting', '5+ Years of experience in system adminsitrations fields with expertise in network infrastutrue and cloud services; Proficient in Windows Sever enviroments; Strong knowledge of virtualization technologies (Hyper-V); Experience with cloud platforms (AWS); Networking knowledge (TCP/IP, DNS, DHCP, VPN, VLANs, firewalls); Experience in scripting languages (e.g., PowerShell, Bash); Knowledge of IT security standards and best practices (e.g., firewalls, intrusion detection encryption)', 'Excellent problem-solving skills; Ability to manage various projects and tasks simultaneously; Strong communication skills, including verbal and written; Work proficiently in a team environment; Attention to detail; Professional organisational skills'),
 ('Senior Full-Stack Software Developer\r\n', 2, 'AusTech Computing and Manufacturing', 'On Site or Remote', '80k-100k yearly', 'As a Software Developer, you will manage the frontend and backend DANA framework which is our enviroment for our AusTech platform. In your role you will work closely with our Project Manager and a myriad of other development teams to create intuitive and engaing UI, as well as developing high-performance backend solutions. You will report to the Technical Lead on your project progress.', 'Design and implement user-friendly web interfaces;Ensure the technical feasibility of UI designs, optimizing the user experience across different devices and browsers;Work with databases (MySQL) to design efficient and scalable data models;Work with the development team and product manager on a daily basis to develop first-class product solutions;Communicate effectively with the product manager and other stakeholders to understand business requirements and translate them into technical solutions (and vice versa);Participate in code reviews, pair programming, and team meetings to share knowledge and best practices;Think critically to address complex problems, proposing innovative and practical solutions;Contribute to brainstorming sessions and provide technical insights into design discussions;Write clean, well-documented, and maintainable code with a focus on security, scalability, and performance', '5+ years of experience as a full stack developer;Strong experience managing Linux servers;Strong knowledge of frontend technologies (e.g., Angular);Proficiency in back-end frameworks (e.g., Node);Proficiency using database technologies (e.g., MySQL);Solid understanding of version control (Git);Experience with data security and privacy safeguards', 'Excellent problem-solving and communication skills, with an ability to articulate complex technical concepts to non-technical stakeholders;Experience with data security and privacy safeguards;Experience with containerization (e.g., Docker);Experience implementing DevOps practices;Experience with automated testing frameworks;Experience with CI/CD pipelines;Experience developing within the Angular and Node frameworks');
 
 -- --------------------------------------------------------
@@ -129,6 +133,7 @@ CREATE TABLE `managers` (
 --
 
 INSERT INTO `managers` (`username`, `email`, `password`, `admin`) VALUES
+('MackCropman', 'mack.c@atcm.com', 'securepassword', 0),
 ('testmanager', 'testmanager@testing.com', 'securepassword', 1);
 
 --
@@ -161,7 +166,7 @@ ALTER TABLE `managers`
 -- AUTO_INCREMENT for table `eoi`
 --
 ALTER TABLE `eoi`
-  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `jobs`
