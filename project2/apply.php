@@ -1,14 +1,17 @@
 <?php
 session_start();
 
+// Clear old input data from session if 'clear' is present in the URL query string
 if (isset($_GET['clear'])) {
 	unset($_SESSION['old_inputs']);
 	header("Location: apply.php");
 	exit();
 }
 
+// Retrieve previously submitted form inputs from session if available
 $old_inputs = $_SESSION['old_inputs'] ?? [];
 
+// Function to return previously submitted value for an input field, or default if none
 function old($key, $old_inputs, $default = '')
 {
 	if (isset($old_inputs[$key])) {
@@ -20,6 +23,7 @@ function old($key, $old_inputs, $default = '')
 	return $default;
 }
 
+// Function to determine if a checkbox or radio button should be checked based on old inputs
 function checked($key, $value, $old_inputs)
 {
 	if (isset($old_inputs[$key])) {
@@ -32,6 +36,7 @@ function checked($key, $value, $old_inputs)
 	return '';
 }
 
+// Function to determine if a <select> option should be marked as selected based on old inputs
 function selected($key, $value, $old_inputs)
 {
 	if (isset($old_inputs[$key]) && $old_inputs[$key] === $value) {
@@ -40,31 +45,31 @@ function selected($key, $value, $old_inputs)
 	return '';
 }
 
-
-
-require_once 'settings.php';
+require_once 'settings.php'; // Include database connection settings
 
 $job_references_display_values = [];
 
 // Establish database connection
 $conn = new mysqli($host, $user, $pwd, $sql_db);
 
-// Check connection
+// Check connection and handle error if any
 if ($conn->connect_error) {
 	error_log("Connection failed: " . $conn->connect_error);
 	$job_ref_error = "Could not load job references. Please try again later.";
 } else {
-	// Query to fetch job references from the 'jobs' table
+	// Query to fetch job reference numbers from the 'jobs' table, ordered ascending
 	$sql = "SELECT job_ref_no FROM jobs ORDER BY job_ref_no ASC";
 	$result = $conn->query($sql);
 
 	if ($result) {
+		// Loop through results and prepend "ATCM" to each job reference number for display
 		while ($row = $result->fetch_assoc()) {
 			$full_job_ref = "ATCM" . $row['job_ref_no'];
 			$job_references_display_values[] = htmlspecialchars($full_job_ref);
 		}
 		$result->free();
 	} else {
+		// Log and set error message if query fails
 		error_log("Error fetching job references: " . $conn->error);
 		$job_ref_error = "Error fetching job references. Please contact support.";
 	}
@@ -88,7 +93,7 @@ if ($conn->connect_error) {
 </head>
 
 <body>
-	<?php include 'header.inc'; ?>
+	<?php include 'header.inc'; ?> <!-- Include page header -->
 
 	<main>
 		<section id="apply-section">
@@ -96,16 +101,19 @@ if ($conn->connect_error) {
 			<p id="Instructions">Please fill out the form below to apply for the job position. <br /> All fields are
 				required unless otherwise specified.</p>
 
+			<!-- Job application form with POST method and client-side validation disabled -->
 			<form id="applicationForm" action="process_eoi.php" method="post" novalidate>
+				<!-- Job Details section with job reference dropdown -->
 				<fieldset>
 					<legend>Job Details</legend>
 					<p>Please select valid option below</p>
 					<label for="job_ref">Job Reference Number:</label>
 					<select id="job_ref" name="job_ref" required>
+						<!-- Default disabled option prompting user to select -->
 						<option value="" disabled <?= old('job_ref', $old_inputs) === '' ? 'selected' : ''; ?>>-- Please
 							Select --</option>
 						<?php
-						// Loop through the array of fully prefixed job references (e.g., "ATCM1").
+						// Populate dropdown with job reference options from database
 						foreach ($job_references_display_values as $full_ref) {
 							echo "<option value=\"{$full_ref}\" " . selected('job_ref', $full_ref, $old_inputs) . ">{$full_ref}</option>";
 						}
@@ -113,6 +121,7 @@ if ($conn->connect_error) {
 					</select>
 				</fieldset>
 
+				<!-- Personal Details section with various input fields -->
 				<fieldset>
 					<legend>Personal Details</legend>
 
@@ -132,6 +141,7 @@ if ($conn->connect_error) {
 					<input type="date" id="dob" name="dob" required value="<?= old('dob', $old_inputs) ?>">
 					<br><br>
 
+					<!-- Gender selection radio buttons -->
 					<fieldset id="Gender">
 						<legend>Gender:</legend>
 						<label class="RadioGender"><input class="apply-input" type="radio" name="gender" value="Male"
@@ -147,7 +157,6 @@ if ($conn->connect_error) {
 						title="Enter a phone number with 8 to 12 digits and optional spaces"
 						value="<?= old('phone', $old_inputs) ?>"><br>
 
-
 					<label for="email">Email Address:</label>
 					<input class="apply-input" type="email" id="email" name="email" required maxlength="50"
 						title="must be a valid email address" value="<?= old('email', $old_inputs) ?>">
@@ -155,6 +164,7 @@ if ($conn->connect_error) {
 
 				<br>
 
+				<!-- Address section with street address, suburb, state, and postcode -->
 				<fieldset>
 					<legend>Address</legend>
 
@@ -165,7 +175,6 @@ if ($conn->connect_error) {
 						value="<?= old('street_address', $old_inputs); ?>">
 					<br><br>
 
-
 					<label for="suburb_town">Suburb/Town:</label>
 					<input class="apply-input" type="text" id="suburb_town" name="suburb_town" maxlength="40"
 						pattern="[A-Za-z ]{1,40}" required title="Max 40 alphabetic characters"
@@ -174,8 +183,10 @@ if ($conn->connect_error) {
 
 					<label for="state">State:</label>
 					<select id="state" name="state" required>
+						<!-- Default disabled option prompting user to select -->
 						<option value="" disabled <?= old('state', $old_inputs) === '' ? 'selected' : ''; ?>>-- Please
 							Select --</option>
+						<!-- List of Australian states with selected option persisted -->
 						<option value="VIC" <?= selected('state', 'VIC', $old_inputs); ?>>VIC</option>
 						<option value="NSW" <?= selected('state', 'NSW', $old_inputs); ?>>NSW</option>
 						<option value="QLD" <?= selected('state', 'QLD', $old_inputs); ?>>QLD</option>
@@ -193,6 +204,7 @@ if ($conn->connect_error) {
 					<br>
 				</fieldset>
 
+				<!-- Skills section with checkboxes and an optional textarea for other skills -->
 				<fieldset id="Skills-group">
 					<legend>Skills:</legend>
 					<label>
@@ -231,6 +243,7 @@ if ($conn->connect_error) {
 						Professional organisational skills
 					</label>
 					<br>
+					<!-- Checkbox for other skills with associated textarea for additional details -->
 					<input class="apply-input" type="checkbox" id="other_skills" name="skills[]" value="Other"
 						<?= checked('skills', 'Other', $old_inputs); ?>>
 					<label for="other_skills">Other skills:</label>
@@ -241,6 +254,7 @@ if ($conn->connect_error) {
 
 				<br>
 
+				<!-- Submit and Reset buttons -->
 				<div id="button-container">
 					<button class="FormButton" type="submit">Apply</button>
 					<a href="apply.php?clear=1" class="FormButton">Reset Form</a>
@@ -250,11 +264,12 @@ if ($conn->connect_error) {
 		</section>
 	</main>
 
-	<?php include 'footer.inc'; ?>
+	<?php include 'footer.inc'; ?> <!-- Include page footer -->
 </body>
 
 </html>
 <?php
+// Clear old input data and errors from session after form rendering
 unset($_SESSION['old_inputs']);
 unset($_SESSION['errors']);
 ?>
