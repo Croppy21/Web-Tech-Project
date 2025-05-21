@@ -36,15 +36,17 @@
                         $dbconn = @mysqli_connect($host, $user, $pwd, $sql_db); // Establishes connection to the MySQL database
 
                         if ($dbconn) {
-                            $query = "SELECT job_ref_no, title FROM jobs ORDER BY job_ref_no"; // Ensures correct order, SQL query that is executed
-                            $result = mysqli_query($dbconn, $query); // Executes the SQL query using the established database connection ($dbconn)
-
-                            if ($result && mysqli_num_rows($result) > 0) { // Checks if query was executed successfully and if any rows returned
-                                while ($row = mysqli_fetch_assoc($result)) { // Iterates through each row in the database
-                                    // htmlspecialchars() is used to prevent potential XSS
+                            $query = "SELECT job_ref_no, title FROM jobs ORDER BY job_ref_no"; 
+                            $result = mysqli_query($dbconn, $query); // Executes query using the established database connection
+                            
+                            // Check if query was successfully and if any rows returned
+                            // Iterates through each row in the database
+                            if ($result && mysqli_num_rows($result) > 0) { 
+                                while ($row = mysqli_fetch_assoc($result)) { 
+                                    // htmlspecialchars() is used to prevent potential XSS, displays raw text instead of running a script
                                     $job_id = 'job_' . htmlspecialchars($row['job_ref_no']); 
                                     $job_title = htmlspecialchars($row['title']); 
-                                    // Echoes each job listing as an ordered list, internal link for access and class for CSS styling
+                                    // Each job listing as an ordered list, internal link for access and class for CSS styling
                                     echo "<li> <a href=\"#{$job_id}\" class=\"jobs_link\">{$job_title}</a></li>\n";
                                 }
                             } else {
@@ -54,7 +56,7 @@
                             // Closes the database connection
                             mysqli_close($dbconn);
                         } else {
-                            echo "<p>Unable to connect to the database.</p>";
+                            echo "<p>Unable to connect to the database.</p>"; // Executes if database connection failed
                         }
                     ?>
                 </ol>
@@ -77,22 +79,20 @@
 
         if ($result && mysqli_num_rows($result) > 0) {
             while ($row = mysqli_fetch_assoc($result)) {
-                echo '<section class="jobs" id="job_' . htmlspecialchars($row['job_ref_no']) . '">';
+                echo '<section class="jobs" id="job_' . htmlspecialchars($row['job_ref_no']) . '">'; // generates class for CSS styling and id for hyperlink from aside
                 echo "<h2>" . htmlspecialchars($row['title']) . "</h2>";
                 echo "<h3> ATCM" . htmlspecialchars($row['job_ref_no']) . "</h3>";
                 echo "<h3>" . htmlspecialchars($row['company']) . "</h3>";
                 echo "<p>&#x1F4CD;" . htmlspecialchars($row['location']) . "</p>";
                 echo "<p>&#36;" . htmlspecialchars($row['salary']) . "</p>";
-                echo "<h4 class=\"job_desc_h\">Position Description</h4>";
+                echo "<h4 class=\"job_desc_h\">Position Description</h4>"; // Slashes to escape a string wrapped in double quotes
                 echo "<p>" . htmlspecialchars($row['description']) . "</p>";
                 echo "<h4 class=\"job_desc_h\">Key Responsibilities</h4>";
                 // Returns an array of strings, ";" is used to split each string
-                $responsibilities = explode(";", $row['responsibilities']);
-                // Iterates through each row in the database
-                // Trim removes any leading or trailing whitespace 
+                $responsibilities = explode(";", $row['responsibilities']);  // Iterates through each row in the database
                 echo "<ul>";
-                    for ($i = 0; $i < count($responsibilities); $i++) {
-                echo "<li>" . htmlspecialchars(trim($responsibilities[$i])) . "</li>\n";
+                    for ($i = 0; $i < count($responsibilities); $i++) { // Executes until it reaches number of elements in array
+                echo "<li>" . htmlspecialchars(trim($responsibilities[$i])) . "</li>\n"; // Trim removes any leading or trailing whitespace 
                 }
                 echo "</ul>";
                 echo "<h4 class=\"job_desc_h\">Essential Qualifications</h4>";
