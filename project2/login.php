@@ -40,6 +40,7 @@
                 if(isset($_SESSION['login_error'])) {
                     $error = $_SESSION['login_error'];
                     echo "<p class='error'>" . $error . "</p>";
+                    unset($_SESSION['login_error']);
                 }
             ?>
         </main>

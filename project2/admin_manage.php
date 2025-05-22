@@ -186,8 +186,10 @@
 			<?php
 				if (!empty($error)) {
 					echo "<p class=error>" . $error . "</p>";
+					$error = "";
 				} elseif ($duplicate_email) {
 					echo "<p class=error>Manager already exists!</p>";
+					$duplicate_email = false;
 				} {
 				}
 
