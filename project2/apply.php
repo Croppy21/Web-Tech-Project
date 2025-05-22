@@ -137,8 +137,13 @@ if ($conn->connect_error) {
 						value="<?= old('last_name', $old_inputs) ?>">
 					<br><br>
 
+					<?php
+					$maxDob = date('Y-m-d', strtotime('-18 years'));
+					?>
 					<label for="dob">Date of Birth:</label>
-					<input type="date" id="dob" name="dob" required value="<?= old('dob', $old_inputs) ?>">
+					<input type="date" id="dob" name="dob" required max="<?= $maxDob ?>"
+						value="<?= old('dob', $old_inputs) ?>">
+
 					<br><br>
 
 					<!-- Gender selection radio buttons -->
@@ -170,7 +175,7 @@ if ($conn->connect_error) {
 
 					<label for="street_address">Street Address:</label>
 					<input class="apply-input" type="text" id="street_address" name="street_address" maxlength="40"
-						required pattern="^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{3,40}$"
+						required pattern="^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{5,40}$"
 						title="Must be a valid street address, such as Unit 1, 123 Main St or Flat 5/456 Elm Rd"
 						value="<?= old('street_address', $old_inputs); ?>">
 					<br><br>
