@@ -85,7 +85,7 @@
 			$is_admin = 0;
 		}
 
-		if (isset($_POST["admin-password"]) and isset($_POST["man-password"]) and isset($_POST["email"]) and !$duplicate_email) {
+		if (isset($_POST["admin-password"]) and isset($_POST["man-password"]) and isset($_POST["email"]) and !$duplicate_email and empty($error)) {
 			// Verify that the admin password is correct
 			if (password_verify($admin_pwd, $person['password'])) {
 			// if ($admin_pwd == $person['password']) {
