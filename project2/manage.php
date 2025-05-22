@@ -89,7 +89,7 @@
 			<input class="manage-btn" type="submit" value="VIEW BY POSITION">
 			<br>
 			<label class="indent" for="view-reference">REFERENCE CODE&colon;</label>
-			<input type="text" name="view-reference" placeholder="e.g. ATCM1">
+			<input type="text" id="view-reference" name="view-reference" placeholder="e.g. ATCM1">
 			<input type="hidden" name="request" value="view-by-position">
 		</form>
 		<hr>
@@ -99,10 +99,10 @@
 			<input class="manage-btn" type="submit" value="SEARCH FOR APPLICANT">
 			<br>
 			<label class="indent" for="fname">FIRSTNAME&colon;</label>
-			<input type="text" name="fname" placeholder="e.g. John">
+			<input type="text" id="fname" name="fname" placeholder="e.g. John">
 			<br>
 			<label class="indent" for="lname">LASTNAME&colon;&nbsp;</label>
-			<input type="text" name="lname" placeholder="e.g. Smith">
+			<input type="text" id="lname" name="lname" placeholder="e.g. Smith">
 			<input type="hidden" name="request" value="search-applicant">
 		</form>
 		<hr>
@@ -112,10 +112,10 @@
 			<input class="manage-btn" type="submit" value="CHANGE APPLICATION STATUS">
 			<br>
 			<label class="indent" for="eoi-id">EOI ID&colon;</label>
-			<input type="text" name="eoi-id" placeholder="e.g. 1">
+			<input type="text" id="eoi-id" name="eoi-id" placeholder="e.g. 1">
 			<br>
 			<label class="indent" for="new-status">UPDATED STATUS&colon;&nbsp;</label>
-			<select name="new-status" class="manage-text-input">
+			<select name="new-status" id="new-status" class="manage-text-input">
 				<option value="" disabled selected>-- Please Select --</option>
 				<option value="New">New</option>
 				<option value="Current">Current</option>
@@ -130,7 +130,7 @@
 			<input class="manage-btn" type="submit" value="DELETE E.O.I.s BY POSITION">
 			<br>
 			<label class="indent" for="del-reference">REFERENCE CODE&colon;</label>
-			<input type="text" name="del-reference" placeholder="e.g. ATCM1">
+			<input type="text" id="del-reference" name="del-reference" placeholder="e.g. ATCM1">
 			<input type="hidden" name="request" value="delete">
 		</form>
 		<hr>

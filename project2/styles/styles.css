@@ -387,7 +387,7 @@ h4.value_heading {
     min-height: 100vh;         /* Full viewport height */
     display: flex;
     flex-direction: column;
-}
+} 
 
 #foot {
 	background-color: #224e2c;
