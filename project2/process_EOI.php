@@ -164,8 +164,8 @@ CREATE TABLE IF NOT EXISTS EOI (
             }
 
             $street_address = sanitise_input($_POST['street_address'] ?? '');
-            // Validate street address includes a number and is 5-40 chars long
-            if (empty($street_address) || !preg_match("/^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{5,40}$/", $street_address)) {
+            // Validate street address includes a number and is 3-40 chars long
+            if (empty($street_address) || !preg_match("/^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{3,40}$/", $street_address)) {
                 $errors[] = "Valid Street Address required (max 40 characters).";
             }
 
