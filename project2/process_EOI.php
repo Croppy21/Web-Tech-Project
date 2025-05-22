@@ -88,6 +88,7 @@ CREATE TABLE IF NOT EXISTS EOI (
             $postcode = intval($postcode); // Convert to integer for range checks
         
             // Define valid postcode ranges for each state
+            // Postcode ranges are from: https://en.wikipedia.org/wiki/Postcodes_in_Australia
             $state_ranges = [
                 "VIC" => [[3000, 3999], [8000, 8999]],
                 "NSW" => [[1000, 2599], [2619, 2899], [2921, 2999]],

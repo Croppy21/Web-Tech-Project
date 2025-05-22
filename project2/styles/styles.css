@@ -1115,7 +1115,7 @@ table#about-table tbody tr:nth-child(11) {
 /* errors for appy.php form*/
 /* Error message container */
 .error {
-	color: red;
+	color: black;
 	font-weight: bold;
 	border: 2px solid red;
 	border-radius: 5px;
