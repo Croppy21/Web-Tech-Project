@@ -500,6 +500,13 @@ small {
 	border-radius: 4px;
 	box-sizing: border-box;
 }
+.apply-input[type="tel"] {
+	padding: 0.5em;
+	margin: 0.5em 0;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
 
 legend {
 	color: black;
