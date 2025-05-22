@@ -1,10 +1,6 @@
 <footer id="foot" class="<?php echo isset($current_page) ? 'footer-' . $current_page : ''; ?>">
     <!-- Contact email -->
     <p>Contact us: <a class="email" href="mailto:contact@austechcm.com.au">contact@atcm.com.au</a></p>
-    <!-- Jira link -->
-    <p>Link to Jira: <a hreflang="en" target="_blank" title="To the team's Jira project"
-            href="https://cmaa8623.atlassian.net/jira/software/projects/SCRUM/summary?atlOrigin=eyJpIjoiY2U0MjgyYWYzYzI4NDhjMGJmNmFlNDEzZjY5OWJhNDIiLCJwIjoiaiJ9">CMAA
-            Jira</a></p>
     <!-- GitHub link -->
     <p>Link to GitHub: <a hreflang="en" target="_blank" title="To the team's GitHub repository"
             href="https://github.com/Campbell-L/CMAA-Web-Tech-Project">CMAA GitHub</a></p>
