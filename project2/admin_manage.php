@@ -170,8 +170,8 @@
 		<form method="POST" action="admin_manage.php">
 			<input class="manage-btn" type="submit" value="REGISTER MANAGER">
 			<br>
-			<label class="indent" for="email">NEW MANAGER EMAIL&colon;</label>
-			<input type="text" id="email" name="email" placeholder="e.g. john.s@atcm.com.au">
+			<label class="indent" for="new-email">NEW MANAGER EMAIL&colon;</label>
+			<input type="text" id="new-email" name="email" placeholder="e.g. john.s@atcm.com.au">
 			<br>
 			<label class="indent" for="man-password">NEW MANAGER PASSWORD&colon;</label>
 			<input type="password" id="man-password" name="man-password">
