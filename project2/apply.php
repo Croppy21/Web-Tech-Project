@@ -170,7 +170,7 @@ if ($conn->connect_error) {
 
 					<label for="street_address">Street Address:</label>
 					<input class="apply-input" type="text" id="street_address" name="street_address" maxlength="40"
-						required pattern="^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{5,40}$"
+						required pattern="^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{3,40}$"
 						title="Must be a valid street address, such as Unit 1, 123 Main St or Flat 5/456 Elm Rd"
 						value="<?= old('street_address', $old_inputs); ?>">
 					<br><br>

@@ -88,6 +88,7 @@ CREATE TABLE IF NOT EXISTS EOI (
             $postcode = intval($postcode); // Convert to integer for range checks
         
             // Define valid postcode ranges for each state
+            // Postcode ranges are from: https://en.wikipedia.org/wiki/Postcodes_in_Australia
             $state_ranges = [
                 "VIC" => [[3000, 3999], [8000, 8999]],
                 "NSW" => [[1000, 2599], [2619, 2899], [2921, 2999]],
@@ -164,8 +165,8 @@ CREATE TABLE IF NOT EXISTS EOI (
             }
 
             $street_address = sanitise_input($_POST['street_address'] ?? '');
-            // Validate street address includes a number and is 5-40 chars long
-            if (empty($street_address) || !preg_match("/^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{5,40}$/", $street_address)) {
+            // Validate street address includes a number and is 3-40 chars long
+            if (empty($street_address) || !preg_match("/^(?=.*\d)[A-Za-z0-9\s,.'\/#-]{3,40}$/", $street_address)) {
                 $errors[] = "Valid Street Address required (max 40 characters).";
             }
 

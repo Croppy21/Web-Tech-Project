@@ -47,7 +47,7 @@
 
 		// Check if POST data is present (and valid)
 		if (isset($_POST["email"])) {
-			$new_email = $_POST["email"];
+			$new_email = mysqli_real_escape_string($conn, $_POST["email"]);
 
 			// filter_var found from https://stackoverflow.com/questions/19522092/should-i-use-filter-var-to-validate-email
 			if (!filter_var($new_email, FILTER_VALIDATE_EMAIL)) {
@@ -171,16 +171,16 @@
 			<input class="manage-btn" type="submit" value="REGISTER MANAGER">
 			<br>
 			<label class="indent" for="email">NEW MANAGER EMAIL&colon;</label>
-			<input type="text" name="email" placeholder="e.g. john.s@atcm.com.au">
+			<input type="text" id="email" name="email" placeholder="e.g. john.s@atcm.com.au">
 			<br>
 			<label class="indent" for="man-password">NEW MANAGER PASSWORD&colon;</label>
-			<input type="password" name="man-password">
+			<input type="password" id="man-password" name="man-password">
 			<br>
 			<label class="indent" for="is-admin">HAS FULL ADMIN PERMISSIONS&colon;</label>
-			<input type="checkbox" name="is-admin">
+			<input type="checkbox" id="is-admin" name="is-admin">
 			<br><br>
 			<label class="indent" for="admin-password">YOUR ADMIN PASSWORD&colon;</label>
-			<input type="password" name="admin-password">
+			<input type="password" id="admin-password" name="admin-password">
 
 			<input type="hidden" name="request" value="search-applicant">
 			<?php
@@ -317,10 +317,13 @@
 			</table>
 		</section>
 	</main>
-
-
-
+	</div>
+	
 	<?php include 'footer.inc'; ?>
+
+
+
+	
 </body>
 
 </html>

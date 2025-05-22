@@ -7,10 +7,9 @@
         die("Something went wrong! Try again later.");
     }
 
-    function clean_input($data) {
+    function clean_input($data, $conn) {
 		$data = trim($data);
-		$data = stripslashes($data);
-		$data = htmlspecialchars($data);
+        $data = mysqli_real_escape_string($conn, $data);
     return $data;
     }
 
@@ -20,10 +19,9 @@
 
         unset($_SESSION['manager_id']);
         unset($_SESSION['success_msg']);
-        $email = $_POST['email'];
+        $email = clean_input($_POST['email'], $conn);
         // $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 		$password = $_POST['password'];
-
 
 		$stmt = $conn->prepare("SELECT * FROM managers WHERE email = ?");
 		$stmt->bind_param("s", $email);

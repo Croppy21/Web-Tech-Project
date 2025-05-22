@@ -387,7 +387,7 @@ h4.value_heading {
     min-height: 100vh;         /* Full viewport height */
     display: flex;
     flex-direction: column;
-}
+} 
 
 #foot {
 	background-color: #224e2c;
@@ -494,6 +494,13 @@ small {
 .apply-input[type="text"],
 .apply-input[type="email"] {
 	width: 100%;
+	padding: 0.5em;
+	margin: 0.5em 0;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+.apply-input[type="tel"] {
 	padding: 0.5em;
 	margin: 0.5em 0;
 	border: 1px solid #ccc;
@@ -1115,7 +1122,7 @@ table#about-table tbody tr:nth-child(11) {
 /* errors for appy.php form*/
 /* Error message container */
 .error {
-	color: red;
+	color: black;
 	font-weight: bold;
 	border: 2px solid red;
 	border-radius: 5px;
