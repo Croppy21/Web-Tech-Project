@@ -108,6 +108,7 @@
                     for ($i = 0; $i < count($skills); $i++) {
                 echo "<li>" . htmlspecialchars(trim($skills[$i])) . "</li>\n";
                 }
+                echo "</ul>";
                 echo '<p>If successful, please contact Hiring Manager: Mack Cropman, <a class="jobs_link" href="mailto:cropmanmack@gmail.com">cropmanmack@gmail.com</a></p>';
                 echo '<a href="apply.php" class="jobs_link">Apply Now</a>';
                 echo '</section>';
