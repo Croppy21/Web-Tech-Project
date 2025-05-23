@@ -21,12 +21,40 @@
 
     <main class="main_general">
         <!-- Page introduction -->
-        <section >
+        <section>
             <h2>Enhancements</h2>
-            <br>
-            <h3>The following is documentation of the additional features our group has implemented into this website.</h3>
+            <h3>The following is documentation of the additional features our group has implemented into this website for part 2.</h3>
             <br>
         </section>
+
+		<!-- Enhancements -->
+		<?php 
+			require_once "settings.php";
+			$conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+
+			if($conn){
+				$query = "SELECT * FROM enhancements";
+        		$result = mysqli_query($conn, $query);
+
+				if ($result && mysqli_num_rows($result) > 0) {
+					while ($row = mysqli_fetch_assoc($result)) {
+						echo "<section>";
+						echo "<h3>" . $row['title'] . "</h3>";
+						echo "<p>" . $row['description'] . "</p>";
+						echo "</section>";
+					}
+				} else {
+					echo "<h3>There are no enhancments found</h3>";
+				}
+
+			} else {
+				die("Something went wrong! Try again later.");
+			}
+		?>
+		<section>
+			<h3>Enhancment page reads from database?</h3>
+			<p>x</p>
+		</section>
 	</main>
 
 	<!-- Footer -->
