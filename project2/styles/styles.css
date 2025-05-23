@@ -411,12 +411,6 @@ h4.value_heading {
 	color: #778276;
 }
 
-#management_links {
-	display: flex;
-	align-self: center;
-	flex-direction: row;
-}
-
 /* Adaptive home page content */
 
 /* When the screen is >870px wide */
@@ -578,7 +572,7 @@ fieldset {
 
 @media screen and (max-width: 768px) {
 
-	form {
+	#applicationForm {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -1163,7 +1157,7 @@ table#about-table tbody tr:nth-child(11) {
 }
 
 
-/* Login and signup page styling */
+/* Login page styling */
 #main_logsign {
 	background-color: #fff;
 	margin: 3%;
@@ -1174,4 +1168,28 @@ table#about-table tbody tr:nth-child(11) {
 
 #main_logsign label {
 	font-weight: 400;
+}
+
+#login {
+	width: 24em;
+}
+
+#login #password ,#login #email{
+	width: 25em;
+}
+
+@media screen and (max-width: 645px) {
+
+	#login {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 5%;
+		width: 90%;
+	}
+
+	#login #password ,#login #email {
+		width: 80%;
+	}
+
 }

@@ -26,9 +26,9 @@
             <h2>Management Login</h2>
             <h3>Please login to access ATCM management</h3>
 
-            <form action="process_login.php" method="post">
+            <form action="process_login.php" method="post" id="login">
                 <label for="email">Email:</label>
-                <input type="text" id="username" name="email" required>
+                <input type="text" id="email" name="email" required>
                 <br>
                 <label for="password">Password:</label>
                 <input type="password" id="password" name="password" required>
@@ -37,10 +37,24 @@
             </form>
 
             <?php
+                if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){
+                    header('Location:booted.php');
+                    exit;
+                }
                 if(isset($_SESSION['login_error'])) {
                     $error = $_SESSION['login_error'];
                     echo "<p class='error'>" . $error . "</p>";
                     unset($_SESSION['login_error']);
+                }
+                if(isset($_SESSION['failed_attempts'])) {
+                    $failed_attempts = $_SESSION['failed_attempts'];
+                    if ($failed_attempts >= 3) {
+                        $_SESSION['user_booted'] = true;
+                        $_SESSION['boot_start_time'] = microtime(true);
+                        unset($_SESSION['failed_attempts']);
+                        header('Location:booted.php');
+                        exit;
+                    }
                 }
             ?>
         </main>
