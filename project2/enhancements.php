@@ -19,13 +19,13 @@
     <!-- Header -->
 	<?php include 'header.inc'; ?>
 
-    <main class="main_general">
+    <main class="main_general" id="enhancements">
         <!-- Page introduction -->
-        <section>
-            <h2>Enhancements</h2>
-            <h3>The following is documentation of the additional features our group has implemented into this website for part 2.</h3>
-            <br>
-        </section>
+		<section>
+			<h2>Enhancements</h2>
+			<h3>The following is documentation of the additional features our group has implemented into this website for part 2.</h3>
+			<br>
+		</section>
 
 		<!-- Enhancements -->
 		<?php 
@@ -38,7 +38,7 @@
 
 				if ($result && mysqli_num_rows($result) > 0) {
 					while ($row = mysqli_fetch_assoc($result)) {
-						echo "<section>";
+						echo "<section class='enhancement'>";
 						echo "<h3>" . $row['title'] . "</h3>";
 						echo "<p>" . $row['description'] . "</p>";
 						echo "</section>";
