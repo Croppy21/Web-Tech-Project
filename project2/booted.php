@@ -34,6 +34,7 @@
                 header('Location:login.php');
                 exit;
             } else {
+                // Refresh page with header: https://www.tutorialrepublic.com/faq/how-to-refresh-a-page-periodically-using-php.php
                 header("refresh: 10");      // refreshes boot page, checking the amount of time passed every 10 sec
             }
             
