@@ -81,14 +81,14 @@ if ($conn->connect_error) {
 <html lang="en">
 
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="Author" content="Mack Cropman" />
-	<meta name="description" content="Application form for job position" />
-	<meta name="keywords" content="form, application, job, position, apply, EOI, submit" />
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="Author" content="Mack Cropman">
+	<meta name="description" content="Application form for job position">
+	<meta name="keywords" content="form, application, job, position, apply, EOI, submit">
 	<title>Apply</title>
-	<link rel="icon" href="images/favicon.png" type="image/x-icon" />
-	<link rel="stylesheet" type="text/css" href="styles/styles.css" />
+	<link rel="icon" href="images/favicon.png" type="image/x-icon">
+	<link rel="stylesheet" type="text/css" href="styles/styles.css">
 	<?php $current_page = "apply"; ?>
 </head>
 
@@ -98,7 +98,7 @@ if ($conn->connect_error) {
 	<main>
 		<section id="apply-section">
 			<h2 id="AppForm_h1">Application Form</h2>
-			<p id="Instructions">Please fill out the form below to apply for the job position. <br /> All fields are
+			<p id="Instructions">Please fill out the form below to apply for the job position. <br> All fields are
 				required unless otherwise specified.</p>
 
 			<!-- Job application form with POST method and client-side validation disabled -->
