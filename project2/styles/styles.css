@@ -1194,10 +1194,14 @@ table#about-table tbody tr:nth-child(11) {
 .enhancement{
 	max-width: 47%;
 	padding: 1.5%;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
 }
 
 .enhancement h3{
 	font-weight: 600;
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
 }
 
 .enhancement p{
