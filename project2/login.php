@@ -23,9 +23,11 @@
         <?php include 'header.inc'; ?>
 
         <main id="main_login">
+            <!-- Title and description -->
             <h2>Management Login</h2>
             <h3>Please login to access ATCM management</h3>
 
+            <!-- Login form -->
             <form action="process_login.php" method="post" id="login">
                 <label for="email">Email:</label>
                 <input type="text" id="email" name="email" required>
@@ -37,27 +39,28 @@
             </form>
 
             <?php
+                // checks if user is booted, sends to boot page
                 if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){
                     header('Location:booted.php');
                     exit;
                 }
-                if(isset($_SESSION['login_error'])) {
+                if(isset($_SESSION['login_error'])) {       // checks for error messages, displays errors
                     $error = $_SESSION['login_error'];
                     echo "<p class='error'>" . $error . "</p>";
-                    unset($_SESSION['login_error']);
+                    unset($_SESSION['login_error']);        // clears error messages
                 }
-                if(isset($_SESSION['failed_attempts'])) {
+                if(isset($_SESSION['failed_attempts'])) {   // checks if user has previously failed
                     $failed_attempts = $_SESSION['failed_attempts'];
-                    if (5 - $failed_attempts == 1) {
+                    if (5 - $failed_attempts == 1) {        // displays remaining attempts
                         echo "<p class='error'>You have " . (5 - $failed_attempts) . " login attempt remaining</p>";
                     } else {
                         echo "<p class='error'>You have " . (5 - $failed_attempts) . " login attempts remaining</p>";
                     }
-                    if ($failed_attempts >= 5) {
+                    if ($failed_attempts >= 5) {            // checks if exceeded max attempts
                         $_SESSION['user_booted'] = true;
-                        $_SESSION['boot_start_time'] = microtime(true);
-                        unset($_SESSION['failed_attempts']);
-                        header('Location:booted.php');
+                        $_SESSION['boot_start_time'] = microtime(true);     // gets current time
+                        unset($_SESSION['failed_attempts']);         // resets attempts
+                        header('Location:booted.php');              // sends to boot page
                         exit;
                     }
                 }

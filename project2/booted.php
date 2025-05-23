@@ -21,26 +21,28 @@
         include 'header.inc';
         echo "<main>";
 
-        if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){
+        if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){   // checks if the user is currently booted
 
+            // calculated time passed
             $time_passed = 0;
             $current_time = microtime(true);
             $time_passed = $current_time - $_SESSION['boot_start_time'];
 
-            if ($time_passed >= 300) {
+            if ($time_passed >= 300) {      // if 5 min have passed, unboots user
                 unset($_SESSION['user_booted']);
                 unset($_SESSION['boot_start_time']);
                 header('Location:login.php');
                 exit;
             } else {
-                header("refresh: 10");
+                header("refresh: 10");      // refreshes boot page, checking the amount of time passed every 10 sec
             }
             
-        } else {
+        } else {        // sends user to home page
             header('Location:index.php');
             exit;
         }
 
+        // error messaging to inform user of booted status
         echo "<section class='error'>";
         echo "<p>Too many failed attempts</p>";
         echo "<p>Try again later</p>";
