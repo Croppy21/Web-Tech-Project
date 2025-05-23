@@ -39,6 +39,7 @@
             </form>
 
             <?php
+                unset($_SESSION['manager_id']);
                 // checks if user is booted, if so sends to boot page
                 if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){
                     header('Location:booted.php');
