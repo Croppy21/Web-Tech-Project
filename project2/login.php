@@ -39,12 +39,12 @@
             </form>
 
             <?php
-                // checks if user is booted, sends to boot page
+                // checks if user is booted, if so sends to boot page
                 if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){
                     header('Location:booted.php');
                     exit;
                 }
-                if(isset($_SESSION['login_error'])) {       // checks for error messages, displays errors
+                if(isset($_SESSION['login_error'])) {       // checks for error messages, if so displays errors
                     $error = $_SESSION['login_error'];
                     echo "<p class='error'>" . $error . "</p>";
                     unset($_SESSION['login_error']);        // clears error messages
@@ -58,7 +58,7 @@
                     }
                     if ($failed_attempts >= 5) {            // checks if exceeded max attempts
                         $_SESSION['user_booted'] = true;
-                        $_SESSION['boot_start_time'] = microtime(true);     // gets current time
+                        $_SESSION['boot_start_time'] = microtime(true);     // gets the start time of boot tsatus
                         unset($_SESSION['failed_attempts']);         // resets attempts
                         header('Location:booted.php');              // sends to boot page
                         exit;
