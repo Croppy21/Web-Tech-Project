@@ -18,9 +18,7 @@
         }
 
         unset($_SESSION['manager_id']);
-        unset($_SESSION['success_msg']);
         $email = clean_input($_POST['email'], $conn);
-        // $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 		$password = $_POST['password'];
 
 		$stmt = $conn->prepare("SELECT * FROM managers WHERE email = ?");

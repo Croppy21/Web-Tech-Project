@@ -144,12 +144,19 @@
 			$query = "SELECT * FROM managers WHERE manager_id = '$manager_id'";
 			$result = mysqli_query($conn, $query);
 			$person = mysqli_fetch_assoc($result);
+
+			echo "<p>Currently logged in as:<br>" . $person['email'];
+			
 			if($person['admin'] == '1'){ 
+				echo " (ADMIN)</p>";
 				echo "<a hreflang='en' target='_self' title='To Management Registration' href='admin_manage.php'>Register new manager</a><br>"; 
-			} 
-			mysqli_close($conn);
+			} else {
+				echo "</p>";
+			}
+
+			echo "<a hreflang='en' target='_self' title='Logout of management' href='logout.php'>Log out</a>";
+			mysqli_close($conn);			
 		?>
-		<a hreflang='en' target='_self' title='Logout of management' href='logout.php'>Log out</a>
 	</aside>
 	
 	<!-- Perform the SQL Query -->
