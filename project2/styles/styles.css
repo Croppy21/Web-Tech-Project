@@ -366,7 +366,6 @@ h4.value_heading {
 	border: 3px solid rgb(90, 122, 48);
 	margin: 1%;
 	background-color: #ffffff;
-	max-width: 25em;
 }
 
 #value_boxes div h4 {
@@ -415,7 +414,7 @@ h4.value_heading {
 /* When the screen is >870px wide */
 /* 		The content splits into the left and right hand */
 @media screen and (min-width: 870px) {
-	.main_general {
+	#main_home {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
