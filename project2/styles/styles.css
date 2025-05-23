@@ -314,8 +314,8 @@ header h1 {
 	}
 }
 
-/* Home page background */
-#home_page {
+/* Decorative page background */
+.decorated_page {
 	/* https://www.freepik.com/free-vector/geometric-background-green-tones_6195968.htm#fromView=keyword&page=1&position=0&uuid=3e5abae6-39ee-4183-8de1-a7326c720b90&query=Green+Geometric+Pattern */
 	background-image: url('images/homepage_background.jpg');
 	background-position: top left;
@@ -323,7 +323,7 @@ header h1 {
 }
 
 /* Homepage content styling */
-#main_home {
+.main_general {
 	background-color: #fff;
 	margin: 3%;
 	padding: 1em;
@@ -415,7 +415,7 @@ h4.value_heading {
 /* When the screen is >870px wide */
 /* 		The content splits into the left and right hand */
 @media screen and (min-width: 870px) {
-	#main_home {
+	#main_general {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -1157,7 +1157,7 @@ table#about-table tbody tr:nth-child(11) {
 
 
 /* Login page styling */
-#main_logsign {
+#main_login {
 	display: flex;
 	flex-direction: column;
 	background-color: #fff;
@@ -1169,7 +1169,7 @@ table#about-table tbody tr:nth-child(11) {
 	border-radius: 10px;
 }
 
-#main_logsign label {
+#main_login label {
 	font-weight: 400;
 }
 
@@ -1192,7 +1192,7 @@ table#about-table tbody tr:nth-child(11) {
 }
 
 @media screen and (max-width: 450px) {
-	#main_logsign h3 {
+	#main_login h3 {
 		text-align: center;
 		width: 80%;
 	}

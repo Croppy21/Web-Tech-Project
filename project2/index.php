@@ -18,7 +18,7 @@
 <!-- https://imsx.com.au/ -->
 <!-- https://www.vic.gov.au/school-jobs -->
 
-<body id="home_page">
+<body class="decorated_page">
 	<?php include 'header.inc'; ?>
 
 	<main id="main_home">

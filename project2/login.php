@@ -22,7 +22,7 @@
 
         <?php include 'header.inc'; ?>
 
-        <main id="main_logsign">
+        <main class="main_general">
             <h2>Management Login</h2>
             <h3>Please login to access ATCM management</h3>
 
