@@ -21,7 +21,7 @@
 <body class="decorated_page">
 	<?php include 'header.inc'; ?>
 
-	<main id="main_home">
+	<main class="main_general">
 		<!-- Groups lefthand content -->
 		<div id="lefthand_home">
 			<!-- Introduction -->

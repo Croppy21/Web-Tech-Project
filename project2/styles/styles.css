@@ -415,7 +415,7 @@ h4.value_heading {
 /* When the screen is >870px wide */
 /* 		The content splits into the left and right hand */
 @media screen and (min-width: 870px) {
-	#main_general {
+	.main_general {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
