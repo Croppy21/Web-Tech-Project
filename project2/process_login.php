@@ -2,11 +2,6 @@
     session_start();
     include 'settings.php';
 
-    $conn = mysqli_connect($host, $user, $pwd, $sql_db);
-    if(!$conn){
-        die("Something went wrong! Try again later.");
-    }
-
     function clean_input($data, $conn) {
 		$data = trim($data);
         $data = mysqli_real_escape_string($conn, $data);
@@ -16,6 +11,11 @@
     $error = "";
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+        $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+        if(!$conn){
+            die("Something went wrong! Try again later.");
+        }
 
         unset($_SESSION['manager_id']);
         unset($_SESSION['success_msg']);
@@ -35,6 +35,7 @@
 			$error = "EMAIL: " . $user['email'];
 			if (password_verify($password, $user['password'])) {
 				$_SESSION['manager_id'] = $user['manager_id'];
+                unset($_SESSION['failed_attempts']);
 				header('Location:manage.php');
 				mysqli_close($conn);
 				exit;
@@ -46,9 +47,13 @@
 
         if ($error != "") {
             $_SESSION['login_error'] = $error;
+            $_SESSION['failed_attempts'] ++;
             header('Location:login.php');
+            mysqli_close($conn);
             exit;
         }
+    } else {
+        header('Location:login.php');
+        exit;
     }
-    mysqli_close($conn);
 ?>

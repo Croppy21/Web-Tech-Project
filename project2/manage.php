@@ -23,6 +23,10 @@
 			header('Location:login.php');
 			exit;
     	}
+		if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){
+			header('Location:booted.php');
+			exit;
+    	}
     	
     	// Set default values for sorting
 		// Sort ascending by default
@@ -66,13 +70,10 @@
     	
 	?>
 
-
-
 	<?php include 'header.inc'; ?>
 
 	<div id="manage-layout">
 
-	
 	<aside id="manage-aside">
 		<h2>EOI MANAGEMENT OPTIONS</h2>
 		<p id="instructions">Click heading to complete action.</p>
@@ -137,7 +138,7 @@
 		<?php
 			$conn = mysqli_connect($host, $user, $pwd, $sql_db);
 			if(!$conn){
-				die("Database connection failed: " . mysqli_connect_error);
+				die("Something went wrong! Try again later.");
 			}
 			$manager_id = $_SESSION['manager_id'];
 			$query = "SELECT * FROM managers WHERE manager_id = '$manager_id'";
@@ -242,7 +243,6 @@
 			
 			$result = mysqli_query($dbconn, $query);
 			
-			
 		} else {
 			echo "<p>Unable to connect to DB</p>";
 		}
@@ -255,7 +255,6 @@
 			return " ORDER BY " . $sort_col + 1 . " " . $order;
 		}
 	?>
-
 
 	<main id="manage-main">
 		<h2>Manage E.O.I.s</h2>
@@ -349,17 +348,13 @@
 					} 
 				?>
 
-
-			</table>
-			
+			</table>			
 
 		</section>
 	
 	</main>
 
 	</div>
-
-
 
 	<?php include 'footer.inc'; ?>
 </body>

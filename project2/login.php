@@ -48,7 +48,12 @@
                 }
                 if(isset($_SESSION['failed_attempts'])) {
                     $failed_attempts = $_SESSION['failed_attempts'];
-                    if ($failed_attempts >= 3) {
+                    if (5 - $failed_attempts == 1) {
+                        echo "<p class='error'>You have " . (5 - $failed_attempts) . " login attempt remaining</p>";
+                    } else {
+                        echo "<p class='error'>You have " . (5 - $failed_attempts) . " login attempts remaining</p>";
+                    }
+                    if ($failed_attempts >= 5) {
                         $_SESSION['user_booted'] = true;
                         $_SESSION['boot_start_time'] = microtime(true);
                         unset($_SESSION['failed_attempts']);
