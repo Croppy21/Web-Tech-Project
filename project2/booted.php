@@ -32,6 +32,8 @@
                 unset($_SESSION['boot_start_time']);
                 header('Location:login.php');
                 exit;
+            } else {
+                header("refresh: 10");
             }
             
         } else {
