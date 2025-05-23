@@ -51,10 +51,6 @@
 				die("Something went wrong! Try again later.");
 			}
 		?>
-		<section>
-			<h3>Enhancment page reads from database?</h3>
-			<p>x</p>
-		</section>
 	</main>
 
 	<!-- Footer -->

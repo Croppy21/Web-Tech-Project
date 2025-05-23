@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 21, 2025 at 12:16 PM
+-- Generation Time: May 23, 2025 at 10:57 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,30 @@ SET time_zone = "+00:00";
 --
 -- Database: `cmaa_db`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `enhancements`
+--
+
+CREATE TABLE `enhancements` (
+  `id` int(11) NOT NULL,
+  `title` varchar(50) NOT NULL,
+  `description` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `enhancements`
+--
+
+INSERT INTO `enhancements` (`id`, `title`, `description`) VALUES
+(1, 'Sorting EOIs by any category', 'In the EOI management page the user has the option to sort EOIs by any field they wish. The user does this by clicking on the column title in the table, which sends a new query to the database.'),
+(2, 'Management Login', 'To access the EOI management page the user must login using their management account, which are stored in the database. Management accounts have a unique email and a password, and a boolean that represents admin rights.'),
+(3, 'Admin manager', 'Only managers with admin rights can register new managers. This prevents unverified users from creating accounts in order to access the EOI management page.'),
+(4, 'Register and edit managers', 'The admin manage page allows admin managers to register new accounts or delete existing ones. The page displays all accounts and can be sorted by any category like the EOIs. '),
+(6, 'Login temporarily disabled after 5 failed attempts', 'After 5 failed attempts the login page is disabled 5 minutes. The user is sent to the \"booted\" page, which refreshes itself  to periodically check how much time has passed, then restores the ability to login.'),
+(7, 'Enhancements are read dynamically from database ', 'The enhancement documentation is stored in the database and displayed dynamically, much like the jobs page. This makes it easier to update as enhancements are made');
 
 -- --------------------------------------------------------
 
@@ -119,6 +143,12 @@ INSERT INTO `managers` (`manager_id`, `email`, `admin`, `password`) VALUES
 --
 
 --
+-- Indexes for table `enhancements`
+--
+ALTER TABLE `enhancements`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `eoi`
 --
 ALTER TABLE `eoi`
@@ -140,6 +170,12 @@ ALTER TABLE `managers`
 --
 -- AUTO_INCREMENT for dumped tables
 --
+
+--
+-- AUTO_INCREMENT for table `enhancements`
+--
+ALTER TABLE `enhancements`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `eoi`
