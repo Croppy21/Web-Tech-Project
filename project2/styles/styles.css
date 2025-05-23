@@ -49,11 +49,6 @@ main {
     flex: 1;
 }
 
-/* Remove default margin from body
-body {
-	margin: 0;
-}*/
-
 /* Horizontal line color */
 hr {
 	color: #36761f;
@@ -87,6 +82,10 @@ header {
 	background-repeat: repeat-x;
 	width: 100%;
 	z-index: 1000;
+}
+
+header hr {
+	margin: 0em;
 }
 
 header a {
@@ -1113,7 +1112,7 @@ table#about-table tbody tr:nth-child(11) {
 }
 
 
-/* errors for appy.php form*/
+/* errors for apply.php form*/
 /* Error message container */
 .error {
 	color: black;

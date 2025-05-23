@@ -14,12 +14,12 @@
 	<?php $current_page = "login"; ?>
 </head>
 
-<body>
+<body class="page-wrapper">
     <?php
         session_start();
 
         include 'header.inc';
-        echo "<main class='error'>";
+        echo "<main>";
 
         if (isset($_SESSION['user_booted']) && $_SESSION['user_booted'] == true){
 
@@ -41,7 +41,7 @@
             exit;
         }
 
-        echo "<section>";
+        echo "<section class='error'>";
         echo "<p>Too many failed attempts</p>";
         echo "<p>Try again later</p>";
         echo "</section>";
