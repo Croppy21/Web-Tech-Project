@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="Author" content="Asha Burdack">
-	<meta name="description" content="Documentation of website enhancements">
+	<meta name="description" content="Documentation of ATCM website enhancements. Summarises the features our team included in the website that went beyond the minimum requirements.">
 	<meta name="keywords" content="enhancements, discription, requirements, documentation">
 	<title>AusTech</title>
 

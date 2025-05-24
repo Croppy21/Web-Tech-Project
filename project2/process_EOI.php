@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="Author" content="Mack Cropman" />
-    <meta name="description" content="Application form confirmation" />
+    <meta name="description" content="ATCM application form confirmation" />
     <meta name="keywords" content="form, application, job, position, confirmation" />
     <title>Confirmation</title>
     <link rel="icon" href="images/favicon.png" type="image/x-icon" />

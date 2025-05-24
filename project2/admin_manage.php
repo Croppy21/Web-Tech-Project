@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="Author" content="Campbell Leishman">
-	<meta name="description" content="View, delete, and register all managers of the system">
+	<meta name="description" content="View, delete, and register all managers of the ATCM system">
 	<meta name="keywords" content="cmaa, admin, view, delete, register, management">
 	<title>Admin Manager Controls</title>
 

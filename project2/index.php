@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="Author" content="Asha Burdack">
-	<meta name="description" content="Home page for company">
+	<meta name="description" content="The offical home page of ATCM. Austech Computing and Manufacturing, is an industry leading information technology service provider and hardware developer. Learn about what we do and what we care about.">
 	<meta name="keywords" content="home, navigation, menu, welcome, start, company name">
 	<title>AusTech</title>
 
