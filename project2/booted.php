@@ -5,9 +5,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="Author" content="Asha Burdack">
-	<meta name="description" content="Too many failed login attempts">
+	<meta name="description" content="Too many failed login attempts, you have been booted from the login page.">
 	<meta name="keywords" content="login, booted, timeout">
-	<title>User login timeout</title>
+	<title>User Booted from login</title>
 
 	<link rel="icon" href="images/favicon.png" type="image/x-icon">
 	<link rel="stylesheet" type="text/css" href="styles/styles.css">

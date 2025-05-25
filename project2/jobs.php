@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="Author" content="Aaron Dimovski">
-	<meta name="description" content="Job listings page for avaiable positions">
+	<meta name="description" content="The officail job listings page for all open ATCM positions. Work at the industry leading company, and receive exceptional salaries, benefits, and care plans. Join us today!">
 	<meta name="keywords" content=" job, position, available, vacancy">
 	<title>Jobs</title>
 

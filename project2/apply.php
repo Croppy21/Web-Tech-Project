@@ -84,7 +84,7 @@ if ($conn->connect_error) {
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="Author" content="Mack Cropman">
-	<meta name="description" content="Application form for job position">
+	<meta name="description" content="The offical AusTech CM application page, apply for a rewarding and well paid position with great benefits.">
 	<meta name="keywords" content="form, application, job, position, apply, EOI, submit">
 	<title>Apply</title>
 	<link rel="icon" href="images/favicon.png" type="image/x-icon">

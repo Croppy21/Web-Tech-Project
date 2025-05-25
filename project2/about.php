@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="Author" content="Campbell Leishman">
-	<meta name="description" content="About the CMAA group">
+	<meta name="description" content="Details about the group who designed the offical ATCM website. Learn who did what, who is who, and about their intrests!">
 	<meta name="keywords" content="about, technology, austech, computing, company">
 	<title>About Us</title>
 
@@ -109,7 +109,8 @@
 								<li>Validation and testing</li>
 								<li>Jira Management</li>
 								<li>Web modularisation</li>
-								<li>Manager registration</li>
+								<li>Manager login and registration</li>
+								<li>Enhancements page</li>
 							</ul>
 						</dd>
 					</dl>
@@ -126,11 +127,11 @@
 								<li>Validation and testing</li>
 								<li>Jira Management</li>
 								<li>Mangement page</li>
-								<li>CSS styling for Mangement page</li>
-								<li>Dynamic database search</li>
+								<li>CSS styling for Mangement pages</li>
+								<li>Dynamic EOI and manager tables</li>
+								<li>Admin management</li>
 							</ul>
 						</dd>
-
 					</dl>
 				</div>
 

@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="Author" content="Campbell Leishman">
-	<meta name="description" content="Manage the current expressions of interest">
+	<meta name="description" content="Reveiw and manage ATCM job applications">
 	<meta name="keywords" content="cmaa, eoi, expression of interest, management">
 	<title>E.O.I. Management</title>
 
