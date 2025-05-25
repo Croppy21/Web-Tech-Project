@@ -44,7 +44,7 @@
                             
                             // Check if query was successfully and if any rows returned, iterates through each row in the database
                             if ($result && mysqli_num_rows($result) > 0) { 
-                                // Query results in a MySQL object, coverts each row into an associative array of strings
+                                // Query results in a MySQL object, fetches the result row as an associative array
                                 while ($row = mysqli_fetch_assoc($result)) { 
                                     // htmlspecialchars() is used to prevent potential XSS, displays raw text instead of running a script
                                     $job_id = 'job_' . htmlspecialchars($row['job_ref_no']); 
