@@ -14,6 +14,9 @@
 	<?php $current_page = "jobs"; ?>
 </head>
 
+    <!--Code structure inspired by: Lab 09 – MySQL & PHP-->
+    <!--https://swinburne.instructure.com/courses/64638/pages/week-09-lab-exercise-1-percent-running-sql-queries-and-connecting-php-to-your-database?module_item_id=5001308-->
+
 <body>
 	<div>
 		<?php include 'header.inc'; ?>
@@ -39,9 +42,9 @@
                             $query = "SELECT job_ref_no, title FROM jobs ORDER BY job_ref_no"; 
                             $result = mysqli_query($dbconn, $query); // Executes query using the established database connection
                             
-                            // Check if query was successfully and if any rows returned
-                            // Iterates through each row in the database
+                            // Check if query was successfully and if any rows returned, iterates through each row in the database
                             if ($result && mysqli_num_rows($result) > 0) { 
+                                // Quert results in a MySQL object, coverts each row into an associative array of strings
                                 while ($row = mysqli_fetch_assoc($result)) { 
                                     // htmlspecialchars() is used to prevent potential XSS, displays raw text instead of running a script
                                     $job_id = 'job_' . htmlspecialchars($row['job_ref_no']); 
@@ -62,12 +65,12 @@
                 </ol>
             </aside>
 
-			<!--Job Position 1: Network Administrator-->
+            <!--Job Position 1: Network Administrator-->
             <!--Hyperlink to resource for reference, https://www.linkedin.com/jobs/view/4187493257?trk=li_appcast_Global_careers_jobsgtm_a26fdb21-e6c8-4e30-ac01-94f999ffd388_job-dist&utm_medium=jobdist&mcid=6810586802156523523&utm_source=appcast&ePP=CwEAAAGV2WVT73GJbpFzAVikb1o6028yo9kpqiCAcfUzzf9HBWhQiCYjCQi-myZRffvvyzPoCgUoln-wSvmjUiqmKHB59_BlHa63FUPw5A&ccuid=60879276924-->
-			<!--Job Position 2: Software Developer-->
+	        <!--Job Position 2: Software Developer-->
             <!--Hyperlink to resource for reference, https://www.linkedin.com/jobs/view/4187179429?trk=li_appcast_Global_careers_jobsgtm_fa4659c3-0501-447d-878b-e79b6bc5b4d0_job-dist&utm_medium=jobdist&mcid=6810586802156523522&utm_source=appcast&ePP=CwEAAAGV2WCLbjXDzSObNRuCVqBm6f4lUgGy34gLmQQJl2hSgo99F0-Ad_VgRbEbW2rMq8jvkrQk4W9f1l5hXe0GDSOZ7qHKZM79aO9nLg&ccuid=60907199002&original_referer=https%3A%2F%2Fclick.appcast.io%2F-->
                 <div id="job_positions">
-            
+            <!--Display of active job listings, including description and other key details-->
 <?php
     require_once "settings.php";
         
