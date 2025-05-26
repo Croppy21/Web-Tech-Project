@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 26, 2025 at 06:01 AM
+-- Generation Time: May 26, 2025 at 02:58 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `cmaa_db`
 --
+CREATE DATABASE IF NOT EXISTS `cmaa_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `cmaa_db`;
 
 -- --------------------------------------------------------
 
@@ -99,7 +101,7 @@ INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `ge
 (47, 'ATCM2', 'Isla', 'Murphy', '1993-01-17', 'Female', '88 Franklin St', 'Melbourne', 'VIC', '3000', 'isla.murphy@example.com', '0489012345', 'Strong communication skills, including verbal and written', NULL, NULL, NULL, NULL, NULL, 'Customer service background', 'Current', '2025-05-25 14:00:00'),
 (48, 'ATCM1', 'Ethan', 'Lee', '1996-08-09', 'Male', '55 Anzac Hwy', 'Glenelg', 'SA', '5045', 'ethan.lee@example.com', '0490123456', 'Ability to manage various projects and tasks simultaneously', 'Attention to detail', 'Professional organisational skills', 'Work proficiently in a team environment', NULL, NULL, 'N/A', 'Final', '2025-05-25 14:00:00'),
 (49, 'ATCM2', 'Grace', 'Kumar', '1994-11-23', 'Other', '15 Hay St', 'Subiaco', 'WA', '6008', 'grace.kumar@example.com', '0401234567', 'Excellent problem-solving skills', 'Strong communication skills, including verbal and written', 'Attention to detail', 'Professional organisational skills', 'Ability to manage various projects and tasks simultaneously', 'Work proficiently in a team environment', 'Fluent in Hindi', 'New', '2025-05-25 14:00:00'),
-(50, 'ATCM1', 'James', 'Matthews', '1989-02-14', 'Male', '21 Bridge Rd', 'Richmond', 'VIC', '3121', 'james.matthews@example.com', '0411222333', 'Strong communication skills, including verbal and written', 'Attention to detail', 'Professional organisational skills', NULL, NULL, NULL, 'Basic knowledge of HTML', 'Current', '2025-05-25 14:00:00'),
+(50, 'ATCM1', 'James', 'Matthews', '1989-02-14', 'Male', '21 Bridge Rd', 'Richmond', 'VIC', '3121', 'james.matthews@example.com', '0411222333', 'Strong communication skills, including verbal and written', 'Attention to detail', 'Professional organisational skills', NULL, NULL, NULL, 'Basic knowledge of HTML', 'New', '2025-05-25 14:00:00'),
 (51, 'ATCM1', 'James', 'O’Connor', '1993-05-27', 'Other', '66 York St', 'Launceston', 'TAS', '7250', 'james.oconnor@example.com', '0422333444', 'Work proficiently in a team environment', 'Excellent problem-solving skills', NULL, NULL, NULL, NULL, NULL, 'New', '2025-05-25 14:00:00');
 
 -- --------------------------------------------------------
@@ -201,13 +203,13 @@ ALTER TABLE `eoi`
 -- AUTO_INCREMENT for table `jobs`
 --
 ALTER TABLE `jobs`
-  MODIFY `job_ref_no` tinyint(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `job_ref_no` tinyint(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `managers`
 --
 ALTER TABLE `managers`
-  MODIFY `manager_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=93;
+  MODIFY `manager_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
