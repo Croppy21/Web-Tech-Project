@@ -292,7 +292,7 @@
 						for ($i = 0; $i < count($headers); $i++) {
 							
 							// Part 1
-							echo "<th> 
+							echo "<th>SORT: 
 								<div class='th-cont'>
 									<form action='manage.php' method='POST'>
 									<input class='sort-btn' type='submit' value='" . $headers[$i] . "&nbsp;&nbsp;&nbsp;";

@@ -992,15 +992,20 @@ table#about-table tbody tr:nth-child(11) {
 #eoi-table th {
 	background-color: #224e2c;
 	border: black 1.5px solid;
+	font-size: 11px;
+}
+
+#del-header {
+	font-size: 1rem;
 }
 
 .admin-true {
-	color: green;
+	color: #0b6900;
 	font-weight: 900;
 }
 
 .admin-false {
-	color: red;
+	color: #a00000;
 }
 
 
