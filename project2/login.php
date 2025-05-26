@@ -59,7 +59,7 @@
                     }
                     if ($failed_attempts >= 5) {            // checks if exceeded max attempts
                         $_SESSION['user_booted'] = true;
-                        $_SESSION['boot_start_time'] = microtime(true);     // gets the start time of boot tsatus
+                        $_SESSION['boot_start_time'] = microtime(true);     // gets the start time of boot status, learnt from: https://www.w3schools.com/php/func_date_microtime.asp
                         unset($_SESSION['failed_attempts']);         // resets attempts
                         header('Location:booted.php');              // sends to boot page
                         exit;
