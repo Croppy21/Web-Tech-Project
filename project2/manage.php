@@ -278,7 +278,7 @@
 				<!-- SYMBOLS for copy paste: ▲ ▼ ▬-->
 				
 					<?php
-						$headers = ["EOI ID", "JOB REFERENCE", "FIRSTNAME", "LASTNAME",
+						$headers = ["EOI ID", "JOB REFERENCE", "FIRST NAME", "LAST NAME",
 							"D.O.B.", "GENDER", "STREET ADDRESS", "SUBURB", "STATE", "POSTCODE",
 							"EMAIL ADDRESS", "PHONE NUMBER", "SKILL 1", "SKILL 2", "SKILL 3", 
 							"SKILL 4", "SKILL 5", "SKILL 6", "OTHER SKILLS", "STATUS", "CREATED AT"
