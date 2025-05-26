@@ -138,6 +138,7 @@
 		<?php
 			$conn = mysqli_connect($host, $user, $pwd, $sql_db);
 			if(!$conn){
+				error_log("Database connection failed: " . mysqli_connect_error());
 				die("Something went wrong! Try again later.");
 			}
 			$manager_id = $_SESSION['manager_id'];

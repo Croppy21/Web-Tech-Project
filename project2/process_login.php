@@ -14,6 +14,7 @@
 
         $conn = mysqli_connect($host, $user, $pwd, $sql_db);
         if(!$conn){
+            error_log("Database connection failed: " . mysqli_connect_error());
             die("Something went wrong! Try again later.");
         }
 
@@ -32,6 +33,7 @@
 			$user = mysqli_fetch_assoc($result);
 			$error = "EMAIL: " . $user['email'];
 			if (password_verify($password, $user['password'])) {
+                session_regenerate_id(true);
 				$_SESSION['manager_id'] = $user['manager_id'];
                 unset($_SESSION['failed_attempts']);
 				header('Location:manage.php');
