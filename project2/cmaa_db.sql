@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 23, 2025 at 10:57 AM
+-- Generation Time: May 26, 2025 at 06:01 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -82,11 +82,25 @@ CREATE TABLE `eoi` (
 INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `street_address`, `suburb_town`, `state`, `postcode`, `email`, `phone`, `skill1`, `skill2`, `skill3`, `skill4`, `skill5`, `skill6`, `other_skills`, `status`, `created_at`) VALUES
 (3, 'ATCM2', 'Charles', 'Croissant', '2003-12-03', 'Other', 'Flat 4, Palm Road', 'Brighton East', 'VIC', '3187', 'CCroissant@gmail.com', '0498749668', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Strong communication skills, including verbal and ', 'Work proficiently in a team environment', 'Attention to detail', 'Professional organisational skills', 'ANother test', 'Final', '2025-05-14 05:21:14'),
 (4, 'ATCM2', 'Jess', 'Blackman', '2005-08-11', 'Female', '31 Sooner Street', 'Brighton East', 'VIC', '3187', 'JBlackMan@gmail.com', '0464830995', 'Strong communication skills, including verbal and ', 'Attention to detail', 'Professional organisational skills', 'Other', '', '', 'cheese.', 'Current', '2025-05-15 01:56:23'),
-(5, 'ATCM2', 'Walter', 'Whte', '1996-06-14', 'Male', '248 Old Prospect Rd', 'Brighton East', 'NSW', '2145', 'TheDanger@gmail.com', '0296310688', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Attention to detail', 'Professional organisational skills', 'Other', '', 'Excellent chemist.', 'Final', '2025-05-15 02:09:16'),
-(7, 'ATCM1', 'eeee', 'mmmm', '2025-05-21', 'Female', '1 O\'black road', 'St\' cheese', 'VIC', '3333', 'pyy@gmail.com', '0475 864 457', '', '', '', '', '', '', '', 'New', '2025-05-21 02:56:21'),
-(8, 'ATCM1', 'eeee', 'mmmm', '2025-05-21', 'Female', '1 O\'black road', 'St\' cheese', 'VIC', '3333', 'pyy@gmail.com', '0475 864 457', '', '', '', '', '', '', '', 'New', '2025-05-21 02:56:42'),
-(9, 'ATCM1', 'ffff', 'Blackman', '2025-05-08', 'Male', '1 O\'black road', 'nnnnn rod', 'VIC', '3000', 'pyy@gmail.com', '0588 004 334', 'Excellent problem-solving skills', 'Strong communication skills, including verbal and written', 'Work proficiently in a team environment', 'Other', '', '', 'tesdt', 'New', '2025-05-21 04:10:47'),
-(10, 'ATCM2', 'bob', 'daBuilder', '2025-05-01', 'Male', 'Flat 5, 456 Elm Rd', 'St\' cheese', 'SA', '5111', 'bob@gmail.com', '0464 770 226', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simultaneously', 'Strong communication skills, including verbal and written', 'Professional organisational skills', '', '', '', 'New', '2025-05-21 04:19:13');
+(5, 'ATCM2', 'Walter', 'White', '1996-06-14', 'Male', '248 Old Prospect Rd', 'Brighton East', 'NSW', '2145', 'TheDanger@gmail.com', '0296310688', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simul', 'Attention to detail', 'Professional organisational skills', 'Other', '', 'Excellent chemist.', 'Final', '2025-05-15 02:09:16'),
+(10, 'ATCM2', 'bob', 'daBuilder', '2025-05-01', 'Male', 'Flat 5, 456 Elm Rd', 'St\' cheese', 'SA', '5111', 'bob@gmail.com', '0464 770 226', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simultaneously', 'Strong communication skills, including verbal and written', 'Professional organisational skills', '', '', '', 'New', '2025-05-21 04:19:13'),
+(31, 'ATCM2', 'Emily', 'Wong', '1988-09-30', 'Female', '45 George St', 'Parramatta', 'NSW', '2150', 'emily.wong@example.com', '0423456789', 'Ability to manage various projects and tasks simultaneously', 'Attention to detail', NULL, NULL, NULL, NULL, 'Experienced with data entry', 'Current', '2025-05-25 14:00:00'),
+(33, 'ATCM2', 'Sophie', 'Nguyen', '1992-07-22', 'Female', '10 Victoria Rd', 'Chatswood', 'NSW', '2067', 'sophie.nguyen@example.com', '0445678901', 'Attention to detail', 'Professional organisational skills', NULL, NULL, NULL, NULL, 'Fluent in Vietnamese', 'New', '2025-05-25 14:00:00'),
+(35, 'ATCM2', 'Olivia', 'Brown', '1985-10-05', 'Female', '120 Stirling Hwy', 'Nedlands', 'WA', '6009', 'olivia.brown@example.com', '0467890123', 'Work proficiently in a team environment', NULL, NULL, NULL, NULL, NULL, 'MS Office proficient', 'Final', '2025-05-25 14:00:00'),
+(37, 'ATCM2', 'Isla', 'Murphy', '1993-01-17', 'Female', '88 Franklin St', 'Melbourne', 'VIC', '3000', 'isla.murphy@example.com', '0489012345', 'Strong communication skills, including verbal and written', NULL, NULL, NULL, NULL, NULL, 'Customer service background', 'Current', '2025-05-25 14:00:00'),
+(39, 'ATCM2', 'Grace', 'Kumar', '1994-11-23', 'Other', '15 Hay St', 'Subiaco', 'WA', '6008', 'grace.kumar@example.com', '0401234567', 'Excellent problem-solving skills', 'Strong communication skills, including verbal and written', 'Attention to detail', 'Professional organisational skills', 'Ability to manage various projects and tasks simultaneously', 'Work proficiently in a team environment', 'Fluent in Hindi', 'New', '2025-05-25 14:00:00'),
+(40, 'ATCM1', 'James', 'Anderson', '1990-04-15', 'Male', '12 Smith St', 'Brunswick', 'VIC', '3056', 'james.anderson@example.com', '0412345678', 'Excellent problem-solving skills', 'Strong communication skills, including verbal and written', 'Work proficiently in a team environment', NULL, NULL, NULL, 'N/A', 'New', '2025-05-25 14:00:00'),
+(41, 'ATCM2', 'Emily', 'Wong', '1988-09-30', 'Female', '45 George St', 'Parramatta', 'NSW', '2150', 'emily.wong@example.com', '0423456789', 'Ability to manage various projects and tasks simultaneously', 'Attention to detail', NULL, NULL, NULL, NULL, 'Experienced with data entry', 'Current', '2025-05-25 14:00:00'),
+(42, 'ATCM1', 'Daniel', 'Taylor', '1995-12-11', 'Male', '78 Queen St', 'Adelaide', 'SA', '5000', 'daniel.taylor@example.com', '0434567890', 'Professional organisational skills', 'Work proficiently in a team environment', 'Strong communication skills, including verbal and written', 'Excellent problem-solving skills', NULL, NULL, 'N/A', 'Final', '2025-05-25 14:00:00'),
+(43, 'ATCM2', 'Sophie', 'Nguyen', '1992-07-22', 'Female', '10 Victoria Rd', 'Chatswood', 'NSW', '2067', 'sophie.nguyen@example.com', '0445678901', 'Attention to detail', 'Professional organisational skills', NULL, NULL, NULL, NULL, 'Fluent in Vietnamese', 'New', '2025-05-25 14:00:00'),
+(44, 'ATCM1', 'Liam', 'Patel', '1998-03-19', 'Male', '33 Grey St', 'South Brisbane', 'QLD', '4101', 'liam.patel@example.com', '0456789012', 'Strong communication skills, including verbal and written', 'Excellent problem-solving skills', 'Ability to manage various projects and tasks simultaneously', 'Work proficiently in a team environment', 'Attention to detail', 'Professional organisational skills', 'N/A', 'Current', '2025-05-25 14:00:00'),
+(45, 'ATCM2', 'Olivia', 'Brown', '1985-10-05', 'Female', '120 Stirling Hwy', 'Nedlands', 'WA', '6009', 'olivia.brown@example.com', '0467890123', 'Work proficiently in a team environment', NULL, NULL, NULL, NULL, NULL, 'MS Office proficient', 'Final', '2025-05-25 14:00:00'),
+(46, 'ATCM1', 'Lucas', 'Thompson', '1991-06-02', 'Male', '200 Northbourne Ave', 'Braddon', 'ACT', '2612', 'lucas.thompson@example.com', '0478901234', 'Excellent problem-solving skills', 'Professional organisational skills', 'Attention to detail', NULL, NULL, NULL, 'Data analysis experience', 'New', '2025-05-25 14:00:00'),
+(47, 'ATCM2', 'Isla', 'Murphy', '1993-01-17', 'Female', '88 Franklin St', 'Melbourne', 'VIC', '3000', 'isla.murphy@example.com', '0489012345', 'Strong communication skills, including verbal and written', NULL, NULL, NULL, NULL, NULL, 'Customer service background', 'Current', '2025-05-25 14:00:00'),
+(48, 'ATCM1', 'Ethan', 'Lee', '1996-08-09', 'Male', '55 Anzac Hwy', 'Glenelg', 'SA', '5045', 'ethan.lee@example.com', '0490123456', 'Ability to manage various projects and tasks simultaneously', 'Attention to detail', 'Professional organisational skills', 'Work proficiently in a team environment', NULL, NULL, 'N/A', 'Final', '2025-05-25 14:00:00'),
+(49, 'ATCM2', 'Grace', 'Kumar', '1994-11-23', 'Other', '15 Hay St', 'Subiaco', 'WA', '6008', 'grace.kumar@example.com', '0401234567', 'Excellent problem-solving skills', 'Strong communication skills, including verbal and written', 'Attention to detail', 'Professional organisational skills', 'Ability to manage various projects and tasks simultaneously', 'Work proficiently in a team environment', 'Fluent in Hindi', 'New', '2025-05-25 14:00:00'),
+(50, 'ATCM1', 'James', 'Matthews', '1989-02-14', 'Male', '21 Bridge Rd', 'Richmond', 'VIC', '3121', 'james.matthews@example.com', '0411222333', 'Strong communication skills, including verbal and written', 'Attention to detail', 'Professional organisational skills', NULL, NULL, NULL, 'Basic knowledge of HTML', 'Current', '2025-05-25 14:00:00'),
+(51, 'ATCM1', 'James', 'O’Connor', '1993-05-27', 'Other', '66 York St', 'Launceston', 'TAS', '7250', 'james.oconnor@example.com', '0422333444', 'Work proficiently in a team environment', 'Excellent problem-solving skills', NULL, NULL, NULL, NULL, NULL, 'New', '2025-05-25 14:00:00');
 
 -- --------------------------------------------------------
 
@@ -181,7 +195,7 @@ ALTER TABLE `enhancements`
 -- AUTO_INCREMENT for table `eoi`
 --
 ALTER TABLE `eoi`
-  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -193,7 +207,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `managers`
 --
 ALTER TABLE `managers`
-  MODIFY `manager_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
+  MODIFY `manager_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=93;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
