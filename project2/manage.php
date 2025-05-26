@@ -99,10 +99,10 @@
 		<form method="POST" action="manage.php">
 			<input class="manage-btn" type="submit" value="SEARCH FOR APPLICANT">
 			<br>
-			<label class="indent" for="fname">FIRSTNAME&colon;</label>
+			<label class="indent" for="fname">FIRST NAME&colon;</label>
 			<input type="text" id="fname" name="fname" placeholder="e.g. John">
 			<br>
-			<label class="indent" for="lname">LASTNAME&colon;&nbsp;</label>
+			<label class="indent" for="lname">LAST NAME&colon;&nbsp;</label>
 			<input type="text" id="lname" name="lname" placeholder="e.g. Smith">
 			<input type="hidden" name="request" value="search-applicant">
 		</form>
