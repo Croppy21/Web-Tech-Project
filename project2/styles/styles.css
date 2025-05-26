@@ -994,6 +994,15 @@ table#about-table tbody tr:nth-child(11) {
 	border: black 1.5px solid;
 }
 
+.admin-true {
+	color: green;
+	font-weight: 900;
+}
+
+.admin-false {
+	color: red;
+}
+
 
 .delete-sym {
 	color: red;

@@ -252,7 +252,7 @@
 				<!-- SYMBOLS for copy paste: ▲ ▼ ▬-->
 				
 					<?php
-						$headers = ["MANAGER ID", "EMAIL", "ADMIN PRIVILEGE"];
+						$headers = ["MANAGER ID", "EMAIL", "HAS ADMIN PRIVILEGE"];
 						
 						// Echo each header for the table
 						// Each header is broken into 3 parts:
@@ -299,7 +299,8 @@
 								echo "<tr>";
 								echo "<td class='eoi-id'>" . $row['manager_id'] . "</td>";
 								echo "<td>" . $row['email'] . "</td>";
-								echo "<td>" . (boolval($row['admin']) ? 'TRUE' : 'FALSE') . "</td>";
+								// echo "<td " . ((boolval($row['admin']) ? 'class="admin-true"' : 'class="admin-false"')  . ">" . (boolval($row['admin']) ? 'TRUE' : 'FALSE') . "</td>";
+								echo "<td class='" . (boolval($row['admin']) ? 'admin-true' : 'admin-false') . "'>" . (boolval($row['admin']) ? 'TRUE' : 'FALSE') . "</td>";
 								echo "<td> 
 								<form class='delete-form' method='POST' action='admin_manage.php'> 
 								<input class='delete-sym' type='submit' value='⌫'>
